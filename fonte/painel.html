@@ -1,0 +1,1620 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root { --dash-gutter: 0 }
+.sel{--p:#8866FF;--pd:#6F4FE0;--pl:#B7A3FF;--c:#3FC4EE;--cl:#B8E8F7;--n:#1A1A2E;--n2:#232340;--ink:#0F172A;--tx:#1E293B;--mu:#64748B;--bd:#E2E8F0;--sf:#F8FAFC;--red:#E11D48;
+  font-family:'Calibri','Inter',-apple-system,'Segoe UI',system-ui,sans-serif;color:var(--tx);background:var(--sf);display:grid;grid-template-columns:220px 1fr;min-height:100vh;font-size:15px}
+.sel *{box-sizing:border-box}
+.sel-aside{background:var(--n);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;align-self:start;min-height:100vh}
+.sel-logo img{width:132px;display:block}
+.sel-client{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--pl);margin-top:12px}
+.sel-client b{display:block;color:#fff;font-size:18px;letter-spacing:0;text-transform:none;margin-top:4px}
+.sel-nav{display:flex;flex-direction:column;gap:4px}
+.sel-nav button{all:unset;cursor:pointer;padding:12px 14px;border-radius:8px;color:#CBD5E1;font-size:15px;border-left:4px solid transparent}
+.sel-nav button:hover{background:var(--n2);color:#fff}
+.sel-nav button[aria-selected="true"]{background:var(--n2);color:#fff;border-left-color:var(--p);font-weight:700}
+.sel-nav button:focus-visible{outline:2px solid var(--c)}
+.sel-aside .sel-foot{margin-top:auto;font-size:12px;color:#94A3B8;line-height:1.4}
+.sel-main{padding:24px 32px 0;min-width:0;display:flex;flex-direction:column;gap:24px}
+.sel-head h1{font-size:28px;font-weight:700;color:var(--ink);margin:0}
+.sel-head p{margin:8px 0 0;color:var(--mu);max-width:80ch;line-height:1.5}
+.sel-head p b{color:var(--ink)}
+.sel-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sel-kpi{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--p);border-radius:8px;padding:14px 16px;min-width:0}
+.sel-kpi.cy{border-left-color:var(--c)}
+.sel-kpi .l{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu)}
+.sel-kpi .v{font-size:28px;font-weight:700;color:var(--p);margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel-kpi.cy .v{color:var(--c)}
+.sel-kpi .d{font-size:12px;color:var(--tx);margin-top:4px}
+.sel-tab{display:flex;flex-direction:column;gap:16px}
+.sel-tab > h2{font-size:24px;font-weight:600;color:var(--ink);margin:0}
+.sel-sub{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--ink);margin:16px 0 0;padding-bottom:8px;border-bottom:2px solid var(--p)}
+.sel-sub span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-size:14px}
+.sel-tab > .lead{margin:-8px 0 0;color:var(--mu);line-height:1.5;max-width:80ch}
+.sel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.sel-card{background:#fff;border:1px solid var(--bd);border-left:4px solid var(--p);border-radius:8px;padding:18px 20px;min-width:0}
+.sel-card.cy{border-left-color:var(--c)}
+.sel-card h3{font-size:18px;font-weight:600;color:var(--ink);margin:0 0 4px}
+.sel-card .cap{font-size:13px;color:var(--mu);margin:0 0 12px;line-height:1.45}
+.sel-chart{position:relative;width:100%;min-height:220px}
+.sel-chart svg{display:block;width:100%;overflow:visible}
+.sel-chart text{fill:var(--mu);font-size:12px;font-family:inherit}
+.sel-chart text.lbl{fill:var(--tx)}
+.sel-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:8px}
+.sel-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.sel-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--bd);box-shadow:0 4px 12px rgba(15,23,42,.12);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--tx);white-space:nowrap;z-index:3}
+.sel-tw{overflow-x:auto}
+.sel table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.sel th{background:var(--sf);color:var(--ink);font-weight:600;font-size:12px;text-align:right;padding:8px 10px;border-bottom:2px solid var(--p);white-space:nowrap}
+.sel td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap;color:var(--tx)}
+.sel th:first-child,.sel td:first-child{text-align:left}
+.sel tr:hover td{background:var(--sf)}
+.sel td.bad{color:var(--red);font-weight:600}
+.sel td.ok{color:var(--c);font-weight:600}
+.sel td.txt{text-align:left;white-space:normal;min-width:260px}
+.sel-notes{font-size:13px;color:var(--mu);line-height:1.5}
+.sel-notes ul{margin:8px 0;padding-left:1.2em}
+.sel-bar{height:6px;background:linear-gradient(90deg,#8866FF 0%,#6F86F9 50%,#3FC4EE 100%);margin:8px -32px 0}
+.sel-msg{font-size:13px;color:var(--mu)}
+.sel-link{color:var(--p);font-weight:600}
+.sel-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 14px}
+.sel-filter label{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);font-weight:600}
+.sel-select{font:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--bd);border-radius:6px;padding:6px 10px;min-width:170px}
+.sel-select:focus-visible{outline:2px solid var(--p)}
+.sel-fnote{font-size:12px;color:var(--mu)}
+@media (max-width:760px){
+  .sel{grid-template-columns:1fr}
+  .sel-aside{position:static;min-height:0;padding:16px;gap:12px}
+  .sel-nav{flex-direction:row;overflow-x:auto}
+  .sel-nav button{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:8px 12px}
+  .sel-nav button[aria-selected="true"]{border-bottom-color:var(--p)}
+  .sel-aside .sel-foot{display:none}
+  .sel-main{padding:16px 16px 0}
+  .sel-bar{margin:8px -16px 0}
+  .sel-grid{grid-template-columns:1fr}
+}
+@media print{
+  .sel{grid-template-columns:1fr;background:#fff}
+  .sel-aside{display:none}
+  .sel-tab{break-before:page}
+}
+</style>
+
+<div class="sel" lang="pt-BR">
+  <aside class="sel-aside">
+    <div>
+      <div class="sel-logo"><img alt="Selia" src="data:image/png;base64,__LOGO__"></div>
+      <div class="sel-client">Cliente<b>Essential Nutrition</b></div>
+    </div>
+    <nav class="sel-nav" role="tablist" aria-label="Seções do painel">
+      <button role="tab" data-tab="visao-geral" aria-selected="true">Visão geral</button>
+      <button role="tab" data-tab="vendas" aria-selected="false">Vendas</button>
+      <button role="tab" data-tab="operacao" aria-selected="false">Operação CD</button>
+      <button role="tab" data-tab="entregas" aria-selected="false">Transportes</button>
+      <button role="tab" data-tab="estoque" aria-selected="false">Estoque</button>
+      <button role="tab" data-tab="insumo" aria-selected="false">Insumo</button>
+      <button role="tab" data-tab="chamados" aria-selected="false">Chamados ClickUp</button>
+      <button role="tab" data-tab="reclame-aqui" aria-selected="false">Reclame Aqui</button>
+    </nav>
+    <div class="sel-foot">Dados ao vivo do Metabase e do ClickUp, desde o go-live em 09/09/2026. CD Extrema.</div>
+  </aside>
+
+  <main class="sel-main" data-read lang="pt-BR">
+    <header class="sel-head" id="topo">
+      <h1>Essential Nutrition · Operação Selia</h1>
+      <p><span data-draw="h_per" data-source="mes_opcoes"></span>, <b data-draw="h_ped" data-source="kpi" data-field="pedidos" class="dash-skeleton">—</b> pedidos somaram <b data-draw="h_val" data-source="kpi" data-field="valor" class="dash-skeleton">—</b>. <b data-draw="h_otd" data-source="kpi" data-field="otd" class="dash-skeleton">—</b> dos pedidos entregues chegaram no prazo; o principal gargalo é o tempo dentro do CD nas semanas de campanha.</p>
+    </header>
+
+    <div class="sel-filter" id="filtro-mes">
+      <label for="f-mes">Mês</label>
+      <select id="f-mes" class="sel-select" data-draw="f_mes" data-source="mes_opcoes" aria-label="Filtrar por mês"></select>
+      <span class="sel-fnote">Vale para todas as abas. Estoque atual por situação/validade e os indicadores do Reclame Aqui não mudam com o filtro.</span>
+    </div>
+
+    <section class="sel-kpis" id="kpis" aria-label="Indicadores">
+      <div class="sel-kpi" id="kpi-pedidos" data-embeddable><div class="l">Pedidos</div><div class="v dash-skeleton" data-draw="k_ped" data-source="kpi" data-field="pedidos" data-fetchpriority="high">—</div><div class="d">Sem cancelados</div></div>
+      <div class="sel-kpi" id="kpi-valor" data-embeddable><div class="l">Valor dos pedidos</div><div class="v dash-skeleton" data-draw="k_val" data-source="kpi" data-field="valor" data-fetchpriority="high">—</div><div class="d">Valor total, sem cancelados</div></div>
+      <div class="sel-kpi" id="kpi-ticket" data-embeddable><div class="l">Ticket médio</div><div class="v dash-skeleton" data-draw="k_tic" data-source="kpi" data-field="ticket">—</div><div class="d">Valor ÷ pedidos</div></div>
+      <div class="sel-kpi cy" id="kpi-otd" data-embeddable><div class="l">Entregues no prazo</div><div class="v dash-skeleton" data-draw="k_otd" data-source="kpi" data-field="otd" data-fetchpriority="high">—</div><div class="d">OTD dos pedidos entregues</div></div>
+      <div class="sel-kpi cy" id="kpi-48h" data-embeddable><div class="l">Despachados em até 48h</div><div class="v dash-skeleton" data-draw="k_48" data-source="kpi" data-field="pct_ate48">—</div><div class="d">Da criação ao despacho no WMS</div></div>
+      <div class="sel-kpi" id="kpi-estoque" data-embeddable><div class="l">Estoque no CD (produtos)</div><div class="v dash-skeleton" data-draw="k_est" data-source="kpi" data-field="estoque_pecas">—</div><div class="d">Peças em <span data-draw="k_estd" data-source="kpi" data-field="estoque_data">—</span></div></div>
+    </section>
+
+    <!-- VISÃO GERAL -->
+    <section class="sel-tab" id="visao-geral" role="tabpanel">
+      <h2>Visão geral</h2>
+      <div class="sel-card" id="card-vendas-semana" data-embeddable>
+        <h3>Pedidos por semana</h3>
+        <p class="cap">Sem cancelados. Os picos são a Semana do Médico (semana de 12/10) e a Black Friday (semanas de 16/11 e 23/11).</p>
+        <div class="sel-chart" data-draw="ch_vsem" data-source="vendas_semana_f"></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card cy" id="card-otd-semana" data-embeddable>
+          <h3>% entregue com atraso, por semana</h3>
+          <p class="cap">Semana da data do pedido. Barras em vermelho passam de 20%.</p>
+          <div class="sel-chart" data-draw="ch_otdsem" data-source="otd_semana_f"></div>
+        </div>
+        <div class="sel-card" id="card-causa" data-embeddable>
+          <h3>Quanto mais tempo no CD, mais atraso</h3>
+          <p class="cap">% dos pedidos entregues com atraso, por tempo entre a criação e o despacho.</p>
+          <div class="sel-chart" data-draw="ch_causa" data-source="faixa_despacho" style="min-height:140px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VENDAS -->
+    <section class="sel-tab" id="vendas" role="tabpanel" hidden>
+      <h2>Vendas</h2>
+      <div class="sel-grid">
+        <div class="sel-card" id="card-valor-mes" data-embeddable>
+          <h3>Valor dos pedidos por mês</h3>
+          <p class="cap">Sem cancelados. O mês atual está em andamento.</p>
+          <div class="sel-chart" data-draw="ch_vmes" data-source="vendas_mensal"></div>
+        </div>
+        <div class="sel-card cy" id="card-ticket-mes" data-embeddable>
+          <h3>Pedidos e ticket médio por mês</h3>
+          <p class="cap">Ticket médio = valor ÷ pedidos, sem cancelados.</p>
+          <div class="sel-tw"><table data-source="vendas_mensal" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="pedidos">Pedidos</th><th data-field="valor">Valor</th><th data-field="ticket">Ticket médio</th><th data-field="brindes">Brindes</th><th data-field="cancelados">Cancelados</th></tr></thead>
+            <tbody data-draw="tb_vmes"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="card-status" data-embeddable>
+          <h3>Pedidos por status atual</h3>
+          <p class="cap">Todos os pedidos desde o go-live. Os status fora de "Entregue" mostram o que ainda está em aberto ou teve problema.</p>
+          <div class="sel-tw"><table data-source="status_atual" data-row-key="status">
+            <thead><tr><th data-field="status">Status</th><th data-field="pedidos">Pedidos</th><th data-field="valor">Valor</th><th data-field="pct">% dos pedidos</th></tr></thead>
+            <tbody data-draw="tb_status"></tbody>
+          </table></div>
+        </div>
+        <div class="sel-card cy" id="card-uf-valor" data-embeddable>
+          <h3>Valor por estado de destino</h3>
+          <p class="cap">Os 10 estados com maior valor de pedidos entregues.</p>
+          <div class="sel-chart" data-draw="ch_ufval" data-source="uf_top" style="min-height:300px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERAÇÃO CD -->
+    <section class="sel-tab" id="operacao" role="tabpanel" hidden>
+      <h2>Operação CD</h2>
+      <div class="sel-sub"><span>1</span>Recebimento</div>
+      <p class="lead">Notas fiscais que chegaram ao CD de Extrema e ainda não tiveram o recebimento finalizado no WMS.</p>
+      <div class="sel-card" id="card-nf-receb" data-embeddable>
+        <h3>NFs pendentes de recebimento</h3>
+        <p class="cap">Notas de entrada e de devolução no WMS que ainda não foram finalizadas. Dias parado = dias corridos desde a inclusão da nota no WMS. A lista é de hoje e não muda com o filtro de mês.</p>
+        <div class="sel-kpis" style="margin-bottom:14px">
+          <div class="sel-kpi"><div class="l">NFs de entrada pendentes</div><div class="v dash-skeleton" data-draw="nf_k_ent" data-source="nf_resumo" data-field="nfs"></div><div class="d"><span data-draw="nf_k_ent_p" data-source="nf_resumo" data-field="pecas_nf"></span> peças · mais antiga há <span data-draw="nf_k_ent_d" data-source="nf_resumo" data-field="max_dias"></span> dias</div></div>
+          <div class="sel-kpi cy"><div class="l">NFs de devolução pendentes</div><div class="v dash-skeleton" data-draw="nf_k_dev" data-source="nf_resumo" data-field="nfs"></div><div class="d"><span data-draw="nf_k_dev_c" data-source="nf_resumo" data-field="em_conferencia"></span> em conferência · mais antiga há <span data-draw="nf_k_dev_d" data-source="nf_resumo" data-field="max_dias"></span> dias</div></div>
+        </div>
+        <div class="sel-filter" style="border:0;padding:0 0 12px">
+          <label for="nf-f-tipo">Tipo</label>
+          <select id="nf-f-tipo" class="sel-select" data-draw="f_nf_tipo" data-source="nf_lista" aria-label="Filtrar por tipo de nota"></select>
+          <span class="sel-fnote" data-draw="nf_lista_n" data-source="nf_lista"></span>
+        </div>
+        <div class="sel-tw" style="max-height:440px;overflow-y:auto"><table data-source="nf_lista" data-row-key="nf,tipo">
+          <thead><tr><th data-field="nf">NF</th><th data-field="tipo">Tipo</th><th data-field="situacao">Situação</th><th data-field="emissao">Emissão</th><th data-field="inclusao">Inclusão no WMS</th><th data-field="dias_parado">Dias parado</th><th data-field="skus">SKUs</th><th data-field="pecas_nf">Peças na NF</th><th data-field="pecas_recebidas">Peças recebidas</th></tr></thead>
+          <tbody data-draw="tb_nf"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-sub"><span>2</span>Expedição</div>
+      <p class="lead">Tempo em horas corridas entre a digitação do pedido e o despacho registrado no WMS. Inclui noites e fins de semana.</p>
+      <div class="sel-card" id="card-desp-semana" data-embeddable>
+        <h3>Tempo até o despacho, por semana</h3>
+        <p class="cap">Participação de cada faixa no total de pedidos da semana.</p>
+        <div class="sel-legend"><span><i class="sel-sw" style="background:#8866FF"></i>Até 48h</span><span><i class="sel-sw" style="background:#B7A3FF"></i>48 a 120h</span><span><i class="sel-sw" style="background:#E11D48"></i>Mais de 120h</span></div>
+        <div class="sel-chart" data-draw="ch_desp" data-source="despacho_semana"></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card cy" id="card-horas" data-embeddable>
+          <h3>Horas médias até o despacho, por semana</h3>
+          <p class="cap">Média de horas de todos os pedidos despachados da semana.</p>
+          <div class="sel-chart" data-draw="ch_horas" data-source="despacho_semana"></div>
+        </div>
+        <div class="sel-card" id="card-faixas" data-embeddable>
+          <h3>Pedidos e atraso por faixa de despacho</h3>
+          <p class="cap">Todo o período desde o go-live.</p>
+          <div class="sel-tw"><table data-source="faixa_despacho5" data-row-key="faixa">
+            <thead><tr><th data-field="faixa">Tempo até o despacho</th><th data-field="pedidos">Pedidos</th><th data-field="pct_pedidos">% dos pedidos</th><th data-field="pct_atraso">% com atraso</th></tr></thead>
+            <tbody data-draw="tb_faixas"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sel-tab" id="entregas" role="tabpanel" hidden>
+      <h2>Transportes</h2>
+      <div class="sel-grid">
+        <div class="sel-card" id="card-transp" data-embeddable>
+          <h3>% de atraso por transportadora</h3>
+          <p class="cap">Todo o período. Ao lado, pedidos entregues por cada uma.</p>
+          <div class="sel-chart" data-draw="ch_transp" data-source="transp_total" style="min-height:200px"></div>
+        </div>
+        <div class="sel-card cy" id="card-dias" data-embeddable>
+          <h3>Tamanho do atraso</h3>
+          <p class="cap">Pedidos atrasados por dias úteis além do prazo prometido.</p>
+          <div class="sel-chart" data-draw="ch_dias" data-source="dias_total" style="min-height:240px"></div>
+        </div>
+      </div>
+      <div class="sel-card" id="card-transp-mes" data-embeddable>
+        <h3>Atraso por transportadora, mês a mês</h3>
+        <p class="cap">% dos pedidos de cada mês entregues com atraso.</p>
+        <div class="sel-tw"><table data-source="transp_pct" data-row-key="transportadora">
+          <thead><tr><th data-field="transportadora">Transportadora</th><th data-field="set">Set/26</th><th data-field="out">Out/26</th><th data-field="nov">Nov/26</th><th data-field="dez">Dez/26</th><th data-field="pedidos">Pedidos</th></tr></thead>
+          <tbody data-draw="tb_transp"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card cy" id="card-uf" data-embeddable>
+          <h3>Atraso por estado de destino</h3>
+          <p class="cap">Os 10 estados com mais pedidos entregues.</p>
+          <div class="sel-tw"><table data-source="uf_top" data-row-key="uf">
+            <thead><tr><th data-field="uf">UF</th><th data-field="pedidos">Pedidos</th><th data-field="atrasados">Atrasados</th><th data-field="pct_atraso">% atraso</th></tr></thead>
+            <tbody data-draw="tb_uf"></tbody>
+          </table></div>
+        </div>
+        <div class="sel-card" id="card-otd-mes" data-embeddable>
+          <h3>Entregas no prazo por mês</h3>
+          <p class="cap">Mês da data do pedido.</p>
+          <div class="sel-tw"><table data-source="otd_mes_f" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="pedidos">Pedidos</th><th data-field="no_prazo">No prazo</th><th data-field="atrasados">Atrasados</th><th data-field="otd">OTD</th></tr></thead>
+            <tbody data-draw="tb_otdmes"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="sel-card" id="card-fora" data-embeddable>
+        <h3>Pedidos fora da métrica de prazo</h3>
+        <p class="cap">Pedidos integrados com a data de entrega prometida já vencida, sem atualização no ID (por exemplo, um reenvio incluído em 12/11 com prazo de 01/11). Eles contam em pedidos e faturamento, mas saem do cálculo de entregas no prazo e de atraso.</p>
+        <div class="sel-tw"><table data-source="fora_f" data-row-key="mes,tipo">
+          <thead><tr><th data-field="mes">Mês</th><th data-field="tipo">Tipo de pedido</th><th data-field="pedidos">Pedidos</th><th data-field="atrasados">Que contariam como atraso</th></tr></thead>
+          <tbody data-draw="tb_fora"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-sub"><span>!</span>Ocorrências e clima</div>
+      <p class="lead">Ocorrências registradas pelas transportadoras nos pedidos (primeira ocorrência de cada pedido). Clima reúne "Intempéries" e "Fatores naturais", que é como as transportadoras registram chuva, alagamento e outras questões climáticas. Atrasos causados pelo clima que não viraram ocorrência não aparecem aqui. Responde ao filtro de mês.</p>
+      <div class="sel-kpis">
+        <div class="sel-kpi" id="oc-kpi-clima" data-embeddable><div class="l">Pedidos com ocorrência de clima</div><div class="v dash-skeleton" data-draw="oc_k_clima" data-source="ocor_kpi" data-field="clima_pedidos"></div><div class="d"><span data-draw="oc_k_clima_at" data-source="ocor_kpi" data-field="clima_atrasados"></span> entregues com atraso</div></div>
+        <div class="sel-kpi" id="oc-kpi-pct" data-embeddable><div class="l">Clima no total de atrasos</div><div class="v dash-skeleton" data-draw="oc_k_pct" data-source="ocor_kpi" data-field="clima_pct_atrasos"></div><div class="d">Atrasos com ocorrência de clima ÷ todos os atrasos</div></div>
+        <div class="sel-kpi cy" id="oc-kpi-total" data-embeddable><div class="l">Pedidos com alguma ocorrência</div><div class="v dash-skeleton" data-draw="oc_k_total" data-source="ocor_kpi" data-field="ocorrencias"></div><div class="d"><span data-draw="oc_k_total_pct" data-source="ocor_kpi" data-field="ocorrencias_pct_atrasos"></span> de todos os atrasos tiveram ocorrência</div></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="oc-card-grupos" data-embeddable>
+          <h3>Ocorrências por grupo</h3>
+          <p class="cap">% dos atrasos = atrasados do grupo ÷ todos os pedidos entregues com atraso no período.</p>
+          <div class="sel-tw"><table data-source="ocor_grupos" data-row-key="grupo">
+            <thead><tr><th data-field="grupo">Grupo</th><th data-field="pedidos">Pedidos</th><th data-field="atrasados">Atrasados</th><th data-field="pct_atrasos">% dos atrasos</th></tr></thead>
+            <tbody data-draw="tb_oc_grupos"></tbody>
+          </table></div>
+        </div>
+        <div class="sel-card cy" id="oc-card-clima" data-embeddable>
+          <h3>Ocorrências de clima: onde e com quem</h3>
+          <p class="cap">Cada linha é um mês, transportadora e UF com ocorrência de clima.</p>
+          <div class="sel-tw" style="max-height:360px;overflow-y:auto"><table data-source="ocor_clima" data-row-key="mes,transportadora,uf,ocorrencia">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="transportadora" style="text-align:left">Transportadora</th><th data-field="uf">UF</th><th data-field="ocorrencia" style="text-align:left">Ocorrência</th><th data-field="pedidos">Pedidos</th><th data-field="atrasados">Atrasados</th></tr></thead>
+            <tbody data-draw="tb_oc_clima"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTOQUE -->
+    <section class="sel-tab" id="estoque" role="tabpanel" hidden>
+      <h2>Estoque</h2>
+      <div class="sel-card" id="card-est-dia" data-embeddable>
+        <h3>Peças em estoque por dia</h3>
+        <p class="cap">Só produtos: caixas e fita ficam de fora (estão na aba Insumo). <b>Disponível</b> = peças nos endereços de picking (NOR) que não estão reservadas. <b>Empenhado</b> = peças já reservadas para pedidos que entraram no WMS e ainda não foram separados; é um retrato do dia, não um volume vendido, e sobe quando a fila de separação cresce (Semana do Médico em outubro, Black Friday em novembro). <b>Outros endereços</b> = recebimento, falta, quarentena, avaria e vencidos.</p>
+        <div class="sel-legend"><span><i class="sel-sw" style="background:#8866FF"></i>Disponível</span><span><i class="sel-sw" style="background:#3FC4EE"></i>Empenhado (aguardando separação)</span><span><i class="sel-sw" style="background:#B7A3FF"></i>Outros endereços</span></div>
+        <div class="sel-chart" data-draw="ch_est" data-source="estoque_diario_f" style="min-height:260px"></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="card-finalidade" data-embeddable>
+          <h3>Estoque atual por situação do endereço</h3>
+          <p class="cap">Peças no dia mais recente, pela finalidade do endereço no WMS.</p>
+          <div class="sel-chart" data-draw="ch_final" data-source="estoque_final" style="min-height:240px"></div>
+        </div>
+        <div class="sel-card cy" id="card-validade" data-embeddable>
+          <h3>Estoque atual por prazo de validade</h3>
+          <p class="cap">Peças no dia mais recente por dias até o vencimento do lote.</p>
+          <div class="sel-chart" data-draw="ch_valid" data-source="estoque_validade" style="min-height:200px"></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:28px">Curva ABC e giro dos SKUs</h2>
+      <p class="lead">Classificação pela receita de vendas dos últimos 90 dias (<span data-draw="abc_periodo" data-source="abc_kpi"></span>): <b>A</b> são os SKUs que somam os primeiros 80% da receita, <b>B</b> os próximos 15% e <b>C</b> os 5% finais e os que só saíram como brinde. Giro diário = unidades que saíram em 90 dias (vendas + brindes) ÷ 90. Esta análise usa sempre os 90 dias corridos e não muda com o filtro de mês. Caixas e fita não entram; estão na aba Insumo.</p>
+      <div class="sel-kpis">
+        <div class="sel-kpi" id="abc-kpi-a" data-embeddable><div class="l">SKUs curva A</div><div class="v dash-skeleton" data-draw="abc_k_a" data-source="abc_kpi" data-field="skus_a"></div><div class="d"><span data-draw="abc_k_a_pct" data-source="abc_kpi" data-field="pct_skus_a"></span> dos SKUs vendidos fazem 80% da receita</div></div>
+        <div class="sel-kpi" id="abc-kpi-repor" data-embeddable><div class="l">SKUs para repor</div><div class="v dash-skeleton" data-draw="abc_k_repor" data-source="abc_kpi" data-field="repor"></div><div class="d"><span data-draw="abc_k_repor_a" data-source="abc_kpi" data-field="repor_a"></span> deles são curva A</div></div>
+        <div class="sel-kpi cy" id="abc-kpi-rupt" data-embeddable><div class="l">SKUs em ruptura</div><div class="v dash-skeleton" data-draw="abc_k_rupt" data-source="abc_kpi" data-field="ruptura"></div><div class="d">Com giro e sem peça disponível no picking</div></div>
+        <div class="sel-kpi cy" id="abc-kpi-exc" data-embeddable><div class="l">SKUs com excesso ou sem giro</div><div class="v dash-skeleton" data-draw="abc_k_exc" data-source="abc_kpi" data-field="excesso_sem_giro"></div><div class="d"><span data-draw="abc_k_semgiro" data-source="abc_kpi" data-field="sem_giro"></span> com estoque e nenhuma saída em 90 dias</div></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="abc-card-pareto" data-embeddable>
+          <h3>Curva ABC: receita acumulada por SKU</h3>
+          <p class="cap">SKUs ordenados da maior para a menor receita em 90 dias. As linhas marcam 80% (fim da curva A) e 95% (fim da curva B).</p>
+          <div class="sel-legend"><span><i class="sel-sw" style="background:#8866FF"></i>A</span><span><i class="sel-sw" style="background:#3FC4EE"></i>B</span><span><i class="sel-sw" style="background:#B7A3FF"></i>C</span></div>
+          <div class="sel-chart" data-draw="ch_abc" data-source="abc" style="min-height:260px"></div>
+        </div>
+        <div class="sel-card cy" id="abc-card-resumo" data-embeddable>
+          <h3>Resumo por curva</h3>
+          <p class="cap">Metas de cobertura: A tem segurança de 7 dias e cobertura de 15; B, 10 e 30; C, 15 e 60. Cobertura = disponível ÷ giro diário (mediana dos SKUs com giro).</p>
+          <div class="sel-tw"><table data-source="abc_resumo" data-row-key="curva">
+            <thead><tr><th data-field="curva">Curva</th><th data-field="skus">SKUs</th><th data-field="pct_receita">Receita</th><th data-field="saidas">Saídas 90d</th><th data-field="giro_dia">Giro/dia</th><th data-field="disponivel">Disponível</th><th data-field="cobertura_mediana">Cobertura</th><th data-field="ruptura">Ruptura</th><th data-field="repor">Repor</th><th data-field="ok">OK</th><th data-field="excesso">Excesso</th></tr></thead>
+            <tbody data-draw="tb_abc_resumo"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="sel-card" id="abc-card-lista" data-embeddable>
+        <h3>SKUs: curva, giro, cobertura e reposição</h3>
+        <p class="cap">Reposição = disponível − giro diário × dias de cobertura da curva. Valor negativo é a quantidade de peças a repor; positivo é o que está acima da meta. Ruptura: tem giro e nada disponível. Repor urgente: cobertura abaixo dos dias de segurança. Repor: abaixo da cobertura. Excesso: mais que o dobro da cobertura. "Outros endereços" soma recebimento, quarentena, avaria e demais finalidades fora do picking.</p>
+        <div class="sel-filter" style="border:0;padding:0 0 12px">
+          <label for="abc-f-curva">Curva</label>
+          <select id="abc-f-curva" class="sel-select" data-draw="f_abc_curva" data-source="abc" aria-label="Filtrar por curva"></select>
+          <label for="abc-f-status">Status</label>
+          <select id="abc-f-status" class="sel-select" data-draw="f_abc_status" data-source="abc" aria-label="Filtrar por status de reposição"></select>
+          <span class="sel-fnote" data-draw="abc_lista_n" data-source="abc_lista"></span>
+        </div>
+        <div class="sel-tw" style="max-height:560px;overflow-y:auto"><table data-source="abc_lista" data-row-key="sku">
+          <thead><tr><th data-field="sku">SKU</th><th data-field="produto" style="text-align:left">Produto</th><th data-field="curva">Curva</th><th data-field="receita">Receita 90d</th><th data-field="qtd_total">Saídas 90d</th><th data-field="giro_dia">Giro/dia</th><th data-field="disponivel">Disponível</th><th data-field="empenho">Empenho</th><th data-field="outros">Outros endereços</th><th data-field="cobertura">Cobertura (dias)</th><th data-field="meta">Meta (dias)</th><th data-field="reposicao">Reposição</th><th data-field="status">Status</th></tr></thead>
+          <tbody data-draw="tb_abc_lista"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="sel-tab" id="insumo" role="tabpanel" hidden>
+      <h2>Insumo</h2>
+      <p class="lead">Caixas e fita da Essential no CD de Extrema. O WMS não dá baixa nos insumos e não registra qual caixa cada pedido usou, então o consumo é projetado: pedidos por dia × participação de cada faixa de peças por pedido (dropsize) × volumes por pedido, com a regra de caixa por faixa abaixo. A projeção de hoje usa os últimos 30 dias e não muda com o filtro de mês; o bloco "Insumos por mês" responde ao filtro.</p>
+      <div class="sel-kpis">
+        <div class="sel-kpi" id="ins-kpi-ped" data-embeddable><div class="l">Pedidos por dia</div><div class="v dash-skeleton" data-draw="ins_k_ped" data-source="ins_kpi" data-field="pedidos_dia"></div><div class="d">Média dos últimos 30 dias</div></div>
+        <div class="sel-kpi" id="ins-kpi-drop" data-embeddable><div class="l">Dropsize médio</div><div class="v dash-skeleton" data-draw="ins_k_drop" data-source="ins_kpi" data-field="dropsize"></div><div class="d">Peças por pedido, 30 dias</div></div>
+        <div class="sel-kpi cy" id="ins-kpi-vol" data-embeddable><div class="l">Volumes por pedido</div><div class="v dash-skeleton" data-draw="ins_k_vol" data-source="ins_kpi" data-field="volumes_por_pedido"></div><div class="d">Caixas por pedido no WMS, 30 dias</div></div>
+        <div class="sel-kpi cy" id="ins-kpi-repor" data-embeddable><div class="l">Insumos para repor</div><div class="v dash-skeleton" data-draw="ins_k_repor" data-source="ins_kpi" data-field="repor"></div><div class="d">Cobertura abaixo de <span data-draw="ins_k_meta" data-source="ins_kpi" data-field="meta_dias"></span> dias</div></div>
+      </div>
+      <div class="sel-card" id="ins-card-proj" data-embeddable>
+        <h3>Disponível e projeção de reposição por insumo</h3>
+        <p class="cap">Disponível = endereços NOR do WMS no dia mais recente; "Outros endereços" soma quarentena, falta e demais. Consumo/dia projetado pela regra de caixas; fita = caixas por dia ÷ 40 caixas por rolo. Reposição = consumo/dia × 30 dias − disponível. Crítico: menos de 15 dias; Repor: menos de 30.</p>
+        <div class="sel-tw"><table data-source="ins_proj" data-row-key="codigo">
+          <thead><tr><th data-field="codigo">Código</th><th data-field="nome" style="text-align:left">Insumo</th><th data-field="regra" style="text-align:left">Usado em</th><th data-field="disponivel">Disponível</th><th data-field="outros">Outros endereços</th><th data-field="consumo_dia">Consumo/dia</th><th data-field="consumo_30">Consumo 30 dias</th><th data-field="cobertura">Cobertura (dias)</th><th data-field="data_ruptura">Acaba em</th><th data-field="reposicao">Repor</th><th data-field="status">Status</th></tr></thead>
+          <tbody data-draw="tb_ins"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="ins-card-curva" data-embeddable>
+          <h3>Projeção do estoque de caixas, próximos 60 dias</h3>
+          <p class="cap">Disponível de hoje menos o consumo projetado por dia, sem contar novas entradas. A linha tracejada marca 30 dias.</p>
+          <div class="sel-legend" data-draw="ins_leg" data-source="ins_proj"></div>
+          <div class="sel-chart" data-draw="ch_ins_curva" data-source="ins_proj" style="min-height:260px"></div>
+        </div>
+        <div class="sel-card cy" id="ins-card-faixas" data-embeddable>
+          <h3>Pedidos por faixa de peças e caixa usada</h3>
+          <p class="cap">Pedidos dos últimos 30 dias pela quantidade de peças (vendas e brindes) e a caixa que a regra atribui a cada faixa.</p>
+          <div class="sel-tw"><table data-source="ins_faixas" data-row-key="faixa">
+            <thead><tr><th data-field="faixa">Peças por pedido</th><th data-field="pedidos">Pedidos</th><th data-field="pct">% dos pedidos</th><th data-field="caixa" style="text-align:left">Caixa</th><th data-field="caixas_dia">Caixas/dia</th></tr></thead>
+            <tbody data-draw="tb_ins_faixas"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="sel-card" id="ins-card-est-dia" data-embeddable>
+        <h3>Estoque de insumos por dia</h3>
+        <p class="cap">Unidades de cada caixa no WMS, todos os endereços. Degraus para cima são entradas; como o WMS não dá baixa no consumo, a linha não desce.</p>
+        <div class="sel-legend" data-draw="ins_est_leg" data-source="ins_est_dia_f"></div>
+        <div class="sel-chart" data-draw="ch_ins_est" data-source="ins_est_dia_f" style="min-height:260px"></div>
+      </div>
+      <div class="sel-sub"><span>M</span>Insumos por mês</div>
+      <p class="lead">Consumo projetado em cada mês com a mesma regra de caixas, aplicada aos pedidos e volumes daquele mês; entradas = aumentos do estoque do insumo no WMS no mês. Responde ao filtro de mês. O mês atual está em andamento.</p>
+      <div class="sel-card" id="ins-card-mes-chart" data-embeddable>
+        <h3>Caixas projetadas por mês</h3>
+        <p class="cap">Caixas que a regra atribui aos pedidos de cada mês, por tipo de caixa.</p>
+        <div class="sel-legend" data-draw="ins_mes_leg" data-source="ins_mes"></div>
+        <div class="sel-chart" data-draw="ch_ins_mes" data-source="ins_mes" style="min-height:260px"></div>
+      </div>
+      <div class="sel-card cy" id="ins-card-mes-resumo" data-embeddable>
+        <h3>Pedidos, dropsize e caixas por mês</h3>
+        <p class="cap">Dropsize = peças ÷ pedidos. Volumes por pedido do WMS. Fita em rolos de 40 caixas.</p>
+        <div class="sel-tw"><table data-source="ins_mes_resumo" data-row-key="mes">
+          <thead><tr><th data-field="mes">Mês</th><th data-field="pedidos">Pedidos</th><th data-field="dropsize">Dropsize</th><th data-field="volumes_por_pedido">Volumes/pedido</th><th data-field="caixas">Caixas projetadas</th><th data-field="rolos_fita">Rolos de fita</th><th data-field="entradas_caixas">Caixas que entraram</th></tr></thead>
+          <tbody data-draw="tb_ins_mes_resumo"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-card" id="ins-card-mes" data-embeddable>
+        <h3>Consumo, entradas e estoque por insumo e mês</h3>
+        <p class="cap">Estoque no fim do mês = último dia do mês no WMS (todos os endereços). Saldo = entradas − consumo projetado; negativo indica que o mês consumiu mais do que entrou.</p>
+        <div class="sel-tw" style="max-height:480px;overflow-y:auto"><table data-source="ins_mes" data-row-key="mes,codigo">
+          <thead><tr><th data-field="mes">Mês</th><th data-field="nome" style="text-align:left">Insumo</th><th data-field="consumo">Consumo projetado</th><th data-field="entradas">Entradas</th><th data-field="saldo">Saldo</th><th data-field="estoque_fim">Estoque no fim do mês</th></tr></thead>
+          <tbody data-draw="tb_ins_mes"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-card" id="ins-card-ped" data-embeddable>
+        <h3>Pedidos por dia no WMS, últimos 60 dias</h3>
+        <p class="cap">Pedidos incluídos no WMS por dia. A linha mostra a média dos últimos 30 dias, que é a base da projeção. Picos de campanha aumentam o consumo além do projetado.</p>
+        <div class="sel-chart" data-draw="ch_ins_ped" data-source="ins_volumes" style="min-height:230px"></div>
+      </div>
+    </section>
+
+    <!-- CLICKUP -->
+    <section class="sel-tab" id="chamados" role="tabpanel" hidden>
+      <h2>Chamados ClickUp</h2>
+      <p class="lead">Cards da lista Essential no espaço HELPDESK CLIENTES. "Aguardando cliente" é o tempo em que o card ficou esperando retorno do SAC Essential; "Pendente" e "Em andamento" são tempo com a Selia; "Ag. externo" é tempo com terceiros, como transportadoras. Carrega todos os cards a cada abertura, por isso esta aba pode levar um ou dois minutos.</p>
+      <div class="sel-kpis">
+        <div class="sel-kpi" id="cu-kpi-total" data-embeddable><div class="l">Chamados abertos no período</div><div class="v dash-skeleton" data-draw="cu_total" data-source="cu_kpi" data-field="chamados">—</div><div class="d"><span data-draw="cu_abertos" data-source="cu_kpi" data-field="em_aberto">—</span> ainda não finalizados</div></div>
+        <div class="sel-kpi" id="cu-kpi-resol" data-embeddable><div class="l">Tempo de resolução (mediana)</div><div class="v dash-skeleton" data-draw="cu_resol" data-source="cu_kpi" data-field="mediana_resolucao_dias">—</div><div class="d">Da abertura à finalização, em dias corridos</div></div>
+        <div class="sel-kpi cy" id="cu-kpi-ag" data-embeddable><div class="l">Aguardando SAC Essential (média)</div><div class="v dash-skeleton" data-draw="cu_ag" data-source="cu_kpi" data-field="media_aguardando_dias">—</div><div class="d">Por card que passou por "aguardando cliente"</div></div>
+        <div class="sel-kpi cy" id="cu-kpi-agora" data-embeddable><div class="l">Aguardando SAC Essential agora</div><div class="v dash-skeleton" data-draw="cu_agora" data-source="cu_kpi" data-field="aguardando_agora">—</div><div class="d">Cards hoje em "aguardando cliente"</div></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="cu-card-mes-chart" data-embeddable>
+          <h3>Chamados a cada mil pedidos integrados</h3>
+          <p class="cap">Chamados abertos no mês ÷ pedidos integrados no mês (todos os status, inclusive cancelados) × 1.000. O mês atual está em andamento.</p>
+          <div class="sel-chart" data-draw="ch_cu_mes" data-source="cu_mes"></div>
+        </div>
+        <div class="sel-card cy" id="cu-card-mes" data-embeddable>
+          <h3>Chamados × pedidos integrados, por mês</h3>
+          <p class="cap">Mês de criação do card e mês do pedido. Atraso e erros de expedição pelo campo "Categoria SAC".</p>
+          <div class="sel-tw"><table data-source="cu_mes" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="pedidos_integrados">Pedidos integrados</th><th data-field="chamados">Chamados</th><th data-field="por_mil">Por mil pedidos</th><th data-field="atraso">Atraso</th><th data-field="erros_expedicao">Erros de expedição</th></tr></thead>
+            <tbody data-draw="tb_cu_mes"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="sel-card" id="cu-card-area" data-embeddable>
+        <h3>Tempo de resolução por área</h3>
+        <p class="cap">Área = campo "Equipe Responsável". Mediana de dias até finalizar e média de dias aguardando retorno do SAC Essential por card.</p>
+        <div class="sel-tw"><table data-source="cu_area" data-row-key="area">
+          <thead><tr><th data-field="area">Área</th><th data-field="chamados">Chamados</th><th data-field="finalizados">Finalizados</th><th data-field="em_aberto">Em aberto</th><th data-field="mediana_resolucao_dias">Resolução (mediana, dias)</th><th data-field="media_aguardando_dias">Aguardando SAC Essential (média, dias)</th><th data-field="pct_tempo_aguardando">% do tempo aguardando</th></tr></thead>
+          <tbody data-draw="tb_cu_area"></tbody>
+        </table></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="cu-card-status" data-embeddable>
+          <h3>Onde o tempo dos chamados é gasto</h3>
+          <p class="cap">Dias somados em cada status, em todos os cards. Mostra quanto do ciclo depende da Selia, do SAC Essential e de terceiros.</p>
+          <div class="sel-chart" data-draw="ch_cu_status" data-source="cu_status_tempo" style="min-height:200px"></div>
+        </div>
+        <div class="sel-card cy" id="cu-card-semana" data-embeddable>
+          <h3>Chamados abertos por semana</h3>
+          <p class="cap">Semana de criação do card.</p>
+          <div class="sel-chart" data-draw="ch_cu_semana" data-source="cu_semana"></div>
+        </div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card cy" id="cu-card-cat" data-embeddable>
+          <h3>Principais motivos de chamado</h3>
+          <p class="cap">Campo "Categoria SAC", 10 mais frequentes.</p>
+          <div class="sel-tw"><table data-source="cu_categoria" data-row-key="categoria_sac">
+            <thead><tr><th data-field="categoria_sac">Categoria SAC</th><th data-field="chamados">Chamados</th><th data-field="mediana_resolucao_dias">Resolução (mediana, dias)</th><th data-field="media_aguardando_dias">Aguardando SAC Essential (média, dias)</th></tr></thead>
+            <tbody data-draw="tb_cu_cat"></tbody>
+          </table></div>
+        </div>
+        <div class="sel-card" id="cu-card-fila" data-embeddable>
+          <h3>Fila em aberto hoje</h3>
+          <p class="cap">Cards não finalizados pelo status atual e idade média desde a abertura.</p>
+          <div class="sel-tw"><table data-source="cu_fila" data-row-key="status">
+            <thead><tr><th data-field="status">Status atual</th><th data-field="chamados">Cards</th><th data-field="idade_media_dias">Idade média (dias)</th><th data-field="mais_de_7_dias">Há mais de 7 dias</th></tr></thead>
+            <tbody data-draw="tb_cu_fila"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="sel-sub"><span>P</span>Chamados pela data do pedido</div>
+      <p class="lead">Mesmos chamados, agora contados pelo dia em que o pedido foi feito, e não pelo dia em que o card foi aberto. Mostra em quais períodos de venda a operação gerou mais problemas. O número do pedido vem do campo "Pedido" do card (ou do título, quando o campo está vazio); o dia do pedido vem do Metabase pela faixa de mil números, com precisão de cerca de um dia. Cards sem número de pedido ficam de fora. Responde ao filtro de mês (mês do pedido).</p>
+      <div class="sel-kpis">
+        <div class="sel-kpi" id="cup-kpi-cob" data-embeddable><div class="l">Chamados ligados a um pedido</div><div class="v dash-skeleton" data-draw="cup_k_lig" data-source="cu_ped_kpi" data-field="ligados"></div><div class="d"><span data-draw="cup_k_pct" data-source="cu_ped_kpi" data-field="pct_ligados"></span> de todos os chamados</div></div>
+        <div class="sel-kpi" id="cup-kpi-pior" data-embeddable><div class="l">Semana de pedido com mais chamados</div><div class="v dash-skeleton" data-draw="cup_k_sem" data-source="cu_ped_kpi" data-field="pior_semana"></div><div class="d"><span data-draw="cup_k_sem_n" data-source="cu_ped_kpi" data-field="pior_semana_chamados"></span> chamados · <span data-draw="cup_k_sem_m" data-source="cu_ped_kpi" data-field="pior_semana_por_mil"></span> a cada mil pedidos</div></div>
+        <div class="sel-kpi cy" id="cup-kpi-mil" data-embeddable><div class="l">Chamados a cada mil pedidos</div><div class="v dash-skeleton" data-draw="cup_k_mil" data-source="cu_ped_kpi" data-field="por_mil"></div><div class="d">No período escolhido, pela data do pedido</div></div>
+      </div>
+      <div class="sel-card" id="cup-card-semana" data-embeddable>
+        <h3>Chamados por semana do pedido</h3>
+        <p class="cap">Barras = chamados de pedidos feitos na semana (segunda a domingo). Passe o mouse para ver pedidos da semana e chamados a cada mil pedidos.</p>
+        <div class="sel-chart" data-draw="ch_cup_sem" data-source="cu_ped_semana" style="min-height:240px"></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="cup-card-dias" data-embeddable>
+          <h3>Dias de pedido com mais chamados</h3>
+          <p class="cap">Os 10 dias de pedido que mais geraram chamados e os dois assuntos mais comuns em cada um.</p>
+          <div class="sel-tw"><table data-source="cu_ped_dias" data-row-key="dia">
+            <thead><tr><th data-field="dia">Dia do pedido</th><th data-field="pedidos">Pedidos</th><th data-field="chamados">Chamados</th><th data-field="por_mil">Por mil pedidos</th><th data-field="principais" style="text-align:left">Principais assuntos</th></tr></thead>
+            <tbody data-draw="tb_cup_dias"></tbody>
+          </table></div>
+        </div>
+        <div class="sel-card cy" id="cup-card-cat" data-embeddable>
+          <h3>Assuntos por mês do pedido</h3>
+          <p class="cap">Chamados por Categoria SAC e mês em que o pedido foi feito.</p>
+          <div class="sel-tw" style="max-height:420px;overflow-y:auto"><table data-source="cu_ped_cat" data-row-key="categoria">
+            <thead data-draw="th_cup_cat" data-source="cu_ped_cat"></thead>
+            <tbody data-draw="tb_cup_cat"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECLAME AQUI -->
+    <section class="sel-tab" id="reclame-aqui" role="tabpanel" hidden>
+      <h2>Reclame Aqui</h2>
+      <p class="lead">Reputação pública da Essential Nutrition no Reclame Aqui, nos últimos 6 meses (01/06 a 30/11/2026), copiada da página da empresa em 15/12/2026. Esses números não se atualizam sozinhos. <a class="sel-link" href="https://www.reclameaqui.com.br/empresa/essential-nutrition/" target="_blank" rel="noopener">Abrir a página da Essential no Reclame Aqui ↗</a></p>
+      <div class="sel-kpis">
+        <div class="sel-kpi" id="ra-kpi-nota" data-embeddable><div class="l">Nota geral</div><div class="v dash-skeleton" data-draw="ra_nota" data-source="ra" data-field="valor" data-where="id=nota">—</div><div class="d">Selo RA1000 desde agosto/2026</div></div>
+        <div class="sel-kpi" id="ra-kpi-recl" data-embeddable><div class="l">Reclamações recebidas</div><div class="v dash-skeleton" data-draw="ra_recl" data-source="ra" data-field="valor" data-where="id=reclamacoes">—</div><div class="d"><span data-draw="ra_resp" data-source="ra" data-field="valor" data-where="id=respondidas">—</span> respondidas</div></div>
+        <div class="sel-kpi cy" id="ra-kpi-sol" data-embeddable><div class="l">Índice de solução</div><div class="v dash-skeleton" data-draw="ra_sol" data-source="ra" data-field="valor" data-where="id=resolvidas">—</div><div class="d">Das reclamações avaliadas pelo consumidor</div></div>
+        <div class="sel-kpi cy" id="ra-kpi-volt" data-embeddable><div class="l">Voltariam a fazer negócio</div><div class="v dash-skeleton" data-draw="ra_volt" data-source="ra" data-field="valor" data-where="id=voltariam">—</div><div class="d">Nota do consumidor: <span data-draw="ra_nc" data-source="ra" data-field="valor" data-where="id=nota_consumidor">—</span></div></div>
+        <div class="sel-kpi" id="ra-kpi-tempo" data-embeddable><div class="l">Tempo médio de resposta</div><div class="v dash-skeleton" data-draw="ra_tempo" data-source="ra" data-field="valor" data-where="id=tempo_resposta_h">—</div><div class="d">Da reclamação até a primeira resposta</div></div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="ra-card-hist" data-embeddable>
+          <h3>Classificação mês a mês</h3>
+          <p class="cap">Classificação exibida pelo Reclame Aqui em cada mês.</p>
+          <div class="sel-tw"><table data-source="ra_historico" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="classificacao">Classificação</th></tr></thead>
+            <tbody data-draw="tb_ra_hist"></tbody>
+          </table></div>
+        </div>
+        <div class="sel-card cy" id="ra-card-princ" data-embeddable>
+          <h3>Principais motivos no Reclame Aqui</h3>
+          <p class="cap">Participação no total de reclamações dos 6 meses.</p>
+          <div class="sel-chart" data-draw="ch_ra_princ" data-source="ra_principais" style="min-height:130px"></div>
+        </div>
+      </div>
+      <div class="sel-grid">
+        <div class="sel-card" id="ra-card-cu" data-embeddable>
+          <h3>Casos de Reclame Aqui tratados com a Selia no ClickUp</h3>
+          <p class="cap">Cards com "Categoria SAC" = Reclame Aqui / Procon / Mídias Sociais, por mês de abertura. Dados ao vivo do ClickUp.</p>
+          <div class="sel-tw"><table data-source="cu_ra" data-row-key="mes">
+            <thead><tr><th data-field="mes">Mês</th><th data-field="chamados">Cards</th><th data-field="em_aberto">Em aberto</th><th data-field="mediana_resolucao_dias">Resolução (mediana, dias)</th><th data-field="media_aguardando_dias">Aguardando SAC Essential (média, dias)</th></tr></thead>
+            <tbody data-draw="tb_cu_ra"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <details class="sel-notes" id="notas">
+      <summary>De onde vêm os números</summary>
+      <ul>
+        <li>Tudo é consultado ao vivo no Metabase ao abrir o painel, com o acesso de quem abre. Seller ESSENTIALNUTRITION (601), pedidos desde 01/09/2026; o go-live foi em 09/09.</li>
+        <li>Vendas e status: visão de pedidos (vw_dp_dataviz_orders). Pedidos e valor excluem cancelados; o status é o atual de cada pedido.</li>
+        <li>Entregas e despacho: visão de OTD de entregas (vw_dp_dataviz_delivery_otd_v2), com o status de prazo da própria base. Ela traz só pedidos com entrega registrada, por isso os totais diferem da visão de pedidos. Pedidos cuja data de entrega prometida é anterior à data de integração (digitação, ou inclusão no WMS quando não houver) ficam fora do cálculo de prazo e de atraso; continuam em pedidos e faturamento.</li>
+        <li>Estoque: estoque diário do WMS. Finalidades: NOR normal, REC recebimento, QUA quarentena, FAL falta, AVA avaria, VEN vencido; outras siglas aparecem como estão no WMS. "Sem data ou vencido" junta lotes sem data de validade e lotes com 0 dias ou menos.</li>
+        <li>O mês e a semana são os da data do pedido; o período atual está incompleto. No filtro por mês, dados semanais entram pelo mês em que a semana começa, o estoque mostra o último dia do mês escolhido e os chamados entram pelo mês de criação do card.</li>
+        <li>Chamados: ClickUp, lista Essential do espaço HELPDESK CLIENTES, consultada ao vivo com o acesso de quem abre. Tempos em dias corridos; o tempo de cada status vem do histórico de status do ClickUp. Títulos dos cards não são carregados.</li>
+        <li>Reclame Aqui: indicadores públicos da página da Essential Nutrition, período de 01/06 a 30/11/2026, copiados em 15/12/2026. Mudam só quando um novo arquivo é anexado.</li>
+      </ul>
+    </details>
+    <div class="sel-bar" aria-hidden="true"></div>
+  </main>
+</div>
+
+<script>
+__LOADERS__
+d3.formatDefaultLocale({decimal: ',', thousands: '.', grouping: [3], currency: ['R$ ', '']});
+window.sf = {
+  int: d3.format(',.0f'), pct: d3.format('.1%'), pct0: d3.format('.0%'),
+  brl: (v) => 'R$ ' + d3.format(',.0f')(v), brl2: (v) => 'R$ ' + d3.format(',.2f')(v),
+  brlS: (v) => Math.abs(v) >= 1e6 ? 'R$ ' + d3.format(',.1f')(v / 1e6) + ' mi' : Math.abs(v) >= 1e3 ? 'R$ ' + d3.format(',.0f')(v / 1e3) + ' mil' : 'R$ ' + d3.format(',.0f')(v),
+  numS: (v) => Math.abs(v) >= 1e6 ? d3.format(',.2f')(v / 1e6) + ' mi' : Math.abs(v) >= 1e4 ? d3.format(',.0f')(v / 1e3) + ' mil' : d3.format(',.0f')(v),
+  mes: (m) => ({'01': 'Jan', '02': 'Fev', '03': 'Mar', '04': 'Abr', '05': 'Mai', '06': 'Jun', '07': 'Jul', '08': 'Ago', '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez'}[String(m).slice(5, 7)] || m) + '/' + String(m).slice(2, 4),
+  dm: (s) => String(s).slice(8, 10) + '/' + String(s).slice(5, 7)
+};
+window.SC = {p: '#8866FF', pl: '#B7A3FF', c: '#3FC4EE', n: '#1A1A2E', red: '#E11D48', grid: '#E2E8F0', mu: '#64748B'};
+
+// ---------- cálculos ----------
+dash.calc('kpi', {
+  title: 'Indicadores do topo',
+  description: 'Pedidos, valor e ticket da visão de pedidos (sem cancelados); OTD da visão de OTD; % despachado em até 48h da tabela de despacho; estoque do último dia.',
+  inputs: ['vendas_mes', 'otd_mensal', 'despacho', 'estoque_diario'],
+  fn: (vendas_mes, otd_mensal, despacho, estoque_diario) => { const m = dash.params().mes || ''; vendas_mes = vendas_mes.filter((r) => !m || String(r.mes).slice(0, 7) === m); otd_mensal = otd_mensal.filter((r) => !m || String(r.mes).slice(0, 7) === m); despacho = despacho.filter((r) => !m || String(r.semana).slice(0, 7) === m); estoque_diario = estoque_diario.filter((r) => !m || String(r.data).slice(0, 7) === m); return ((vendas_mes, otd_mensal, despacho, estoque_diario) => {
+    const s = (rows, c) => d3.sum(rows, (r) => +r[c] || 0);
+    const v = vendas_mes.filter((r) => r.status !== 'Cancelado');
+    const pedidos = s(v, 'pedidos'), valor = Math.round(s(v, 'valor'));
+    const ent = s(otd_mensal, 'pedidos');
+    const d48 = despacho.filter((r) => r.faixa === 'Até 24h' || r.faixa === '24–48h');
+    const tot = s(despacho, 'pedidos');
+    const last = estoque_diario.length ? estoque_diario.reduce((a, b) => (a.data > b.data ? a : b)) : null;
+    return [{pedidos, valor, ticket: pedidos ? Math.round(valor / pedidos * 100) / 100 : null,
+      otd: ent ? s(otd_mensal, 'no_prazo') / ent : null, pct_ate48: tot ? s(d48, 'pedidos') / tot : null,
+      estoque_pecas: last ? last.pecas : null, estoque_data: last ? last.data : null}];
+  })(vendas_mes, otd_mensal, despacho, estoque_diario); }
+});
+
+dash.calc('vendas_mensal', {
+  title: 'Vendas por mês',
+  description: 'Soma por mês sem cancelados; ticket médio = valor ÷ pedidos; cancelados à parte.',
+  inputs: ['vendas_mes'],
+  fn: (vendas_mes) => { const m = dash.params().mes || ''; vendas_mes = vendas_mes.filter((r) => !m || String(r.mes).slice(0, 7) === m); return ((vendas_mes) => {
+    const m = new Map();
+    vendas_mes.forEach((r) => {
+      const o = m.get(r.mes) || {mes: r.mes, pedidos: 0, valor: 0, brindes: 0, cancelados: 0};
+      if (r.status === 'Cancelado') o.cancelados += +r.pedidos; else { o.pedidos += +r.pedidos; o.valor += +r.valor; o.brindes += +r.brindes; }
+      m.set(r.mes, o);
+    });
+    return Array.from(m.values()).sort((a, b) => (a.mes < b.mes ? -1 : 1))
+      .map((o) => ({...o, valor: Math.round(o.valor), brindes: Math.round(o.brindes), ticket: o.pedidos ? Math.round(o.valor / o.pedidos * 100) / 100 : null}));
+  })(vendas_mes); }
+});
+
+dash.calc('status_atual', {
+  title: 'Pedidos por status atual',
+  description: 'Soma de todos os meses por status; % = pedidos do status ÷ todos os pedidos.',
+  inputs: ['vendas_mes'],
+  fn: (vendas_mes) => { const m = dash.params().mes || ''; vendas_mes = vendas_mes.filter((r) => !m || String(r.mes).slice(0, 7) === m); return ((vendas_mes) => {
+    const total = d3.sum(vendas_mes, (r) => +r.pedidos);
+    return Array.from(d3.rollup(vendas_mes, (g) => ({p: d3.sum(g, (r) => +r.pedidos), v: d3.sum(g, (r) => +r.valor)}), (r) => r.status),
+      ([status, x]) => ({status, pedidos: x.p, valor: Math.round(x.v), pct: total ? x.p / total : null})).sort((a, b) => b.pedidos - a.pedidos);
+  })(vendas_mes); }
+});
+
+dash.calc('despacho_semana', {
+  title: 'Tempo até o despacho por semana',
+  description: 'Pedidos por semana em 3 faixas e média de horas ponderada pelos pedidos.',
+  inputs: ['despacho'],
+  fn: (despacho) => { const m = dash.params().mes || ''; despacho = despacho.filter((r) => !m || String(r.semana).slice(0, 7) === m); return ((despacho) => {
+    const key = (f) => (f === 'Até 24h' || f === '24–48h') ? 'ate_48h' : (f === '48–72h' || f === '72–120h') ? 'de_48_a_120h' : 'mais_120h';
+    const m = new Map();
+    despacho.forEach((r) => { const o = m.get(r.semana) || {semana: r.semana, ate_48h: 0, de_48_a_120h: 0, mais_120h: 0, _h: 0, _n: 0}; o[key(r.faixa)] += +r.pedidos; o._h += +r.horas_media * +r.pedidos; o._n += +r.pedidos; m.set(r.semana, o); });
+    return Array.from(m.values()).sort((a, b) => (a.semana < b.semana ? -1 : 1))
+      .map(({_h, _n, ...o}) => ({...o, horas_media: _n ? Math.round(_h / _n * 10) / 10 : null}));
+  })(despacho); }
+});
+
+dash.calc('faixa_despacho', {
+  title: 'Atraso por tempo até o despacho (3 faixas)',
+  description: 'Soma das semanas; % atraso = atrasados ÷ pedidos com data de entrega válida na integração.',
+  inputs: ['despacho'],
+  fn: (despacho) => { const m = dash.params().mes || ''; despacho = despacho.filter((r) => !m || String(r.semana).slice(0, 7) === m); return ((despacho) => {
+    const f3 = (f) => (f === 'Até 24h' || f === '24–48h') ? 'Até 48h' : (f === '48–72h' || f === '72–120h') ? '48 a 120h' : 'Mais de 120h';
+    return ['Até 48h', '48 a 120h', 'Mais de 120h'].map((faixa) => {
+      const g = despacho.filter((r) => f3(r.faixa) === faixa), p = d3.sum(g, (r) => +r.pedidos), b = d3.sum(g, (r) => +r.base_otd), a = d3.sum(g, (r) => +r.atrasados);
+      return {faixa, pedidos: p, atrasados: a, pct_atraso: b ? a / b : null};
+    });
+  })(despacho); }
+});
+
+dash.calc('faixa_despacho5', {
+  title: 'Atraso por tempo até o despacho (5 faixas)',
+  description: 'Soma das semanas por faixa; % dos pedidos = faixa ÷ total; % atraso = atrasados ÷ pedidos com data de entrega válida na integração.',
+  inputs: ['despacho'],
+  fn: (despacho) => { const m = dash.params().mes || ''; despacho = despacho.filter((r) => !m || String(r.semana).slice(0, 7) === m); return ((despacho) => {
+    const tot = d3.sum(despacho, (r) => +r.pedidos);
+    return ['Até 24h', '24–48h', '48–72h', '72–120h', 'Mais de 120h'].map((faixa) => {
+      const g = despacho.filter((r) => r.faixa === faixa), p = d3.sum(g, (r) => +r.pedidos), b = d3.sum(g, (r) => +r.base_otd), a = d3.sum(g, (r) => +r.atrasados);
+      return {faixa, pedidos: p, pct_pedidos: tot ? p / tot : null, pct_atraso: b ? a / b : null};
+    });
+  })(despacho); }
+});
+
+dash.calc('transp_total', {
+  title: 'Atraso por transportadora',
+  description: 'Soma de todos os meses por transportadora.',
+  inputs: ['transp_mes'],
+  fn: (transp_mes) => { const m = dash.params().mes || ''; transp_mes = transp_mes.filter((r) => !m || String(r.mes).slice(0, 7) === m); return ((transp_mes) => Array.from(d3.rollup(transp_mes, (g) => ({a: d3.sum(g, (r) => +r.atrasados), p: d3.sum(g, (r) => +r.no_prazo)}), (r) => r.transportadora),
+    ([transportadora, x]) => ({transportadora, pedidos: x.a + x.p, atrasados: x.a, pct_atraso: x.a + x.p ? x.a / (x.a + x.p) : null})).sort((a, b) => b.pct_atraso - a.pct_atraso))(transp_mes); }
+});
+
+dash.calc('transp_pct', {
+  title: 'Atraso por transportadora e mês',
+  description: '% de pedidos atrasados de cada transportadora em cada mês.',
+  inputs: ['transp_mes'],
+  fn: (transp_mes) => { const m = dash.params().mes || ''; transp_mes = transp_mes.filter((r) => !m || String(r.mes).slice(0, 7) === m); return ((transp_mes) => {
+    const key = {'2026-09': 'set', '2026-10': 'out', '2026-11': 'nov', '2026-12': 'dez'};
+    const out = new Map();
+    transp_mes.forEach((r) => {
+      const o = out.get(r.transportadora) || {transportadora: r.transportadora, pedidos: 0, set: null, out: null, nov: null, dez: null};
+      const n = +r.atrasados + +r.no_prazo; o.pedidos += n; if (key[r.mes] && n) o[key[r.mes]] = +r.atrasados / n;
+      out.set(r.transportadora, o);
+    });
+    return Array.from(out.values()).sort((a, b) => b.pedidos - a.pedidos);
+  })(transp_mes); }
+});
+
+dash.calc('dias_total', {
+  title: 'Pedidos atrasados por dias de atraso',
+  description: 'Soma dos meses por faixa de dias úteis de atraso.',
+  inputs: ['dias_atraso'],
+  fn: (dias_atraso) => { const m = dash.params().mes || ''; dias_atraso = dias_atraso.filter((r) => !m || String(r.mes).slice(0, 7) === m); return ((dias_atraso) => ['Menos de 1 dia útil', '1 dia útil', '2 dias úteis', '3 dias úteis', '4 a 5 dias úteis', '6 ou mais dias úteis']
+    .map((d) => ({dias_de_atraso: d, pedidos: d3.sum(dias_atraso.filter((r) => r.dias_de_atraso === d), (r) => +r.pedidos)})))(dias_atraso); }
+});
+
+dash.calc('uf_top', {
+  title: 'Estados com mais pedidos',
+  description: 'Soma dos meses por UF; os 10 estados com mais pedidos entregues; % atraso = atrasados ÷ pedidos.',
+  inputs: ['uf'],
+  fn: (uf) => { const m = dash.params().mes || ''; uf = uf.filter((r) => !m || String(r.mes).slice(0, 7) === m); return Array.from(d3.rollup(uf, (g) => ({p: d3.sum(g, (r) => +r.pedidos), a: d3.sum(g, (r) => +r.atrasados), v: d3.sum(g, (r) => +r.gmv)}), (r) => r.uf), ([u, x]) => ({uf: u, pedidos: x.p, atrasados: x.a, gmv: x.v, pct_atraso: x.p ? x.a / x.p : null}))
+    .sort((a, b) => b.pedidos - a.pedidos).slice(0, 10); }
+});
+
+
+dash.calc('estoque_final', {
+  title: 'Estoque atual por finalidade',
+  description: 'Peças do dia mais recente somadas por finalidade do endereço.',
+  inputs: ['estoque_hoje'],
+  fn: (estoque_hoje) => {
+    const nome = {NOR: 'Normal', REC: 'Recebimento', QUA: 'Quarentena', FAL: 'Falta', AVA: 'Avaria', VEN: 'Vencido'};
+    return Array.from(d3.rollup(estoque_hoje, (g) => d3.sum(g, (r) => +r.pecas), (r) => r.finalidade),
+      ([f, pecas]) => ({finalidade: nome[f] ? `${nome[f]} (${f})` : f, pecas})).sort((a, b) => b.pecas - a.pecas);
+  }
+});
+
+dash.calc('estoque_validade', {
+  title: 'Estoque atual por validade',
+  description: 'Peças do dia mais recente somadas por faixa de dias até o vencimento.',
+  inputs: ['estoque_hoje'],
+  fn: (estoque_hoje) => ['Sem data ou vencido', 'Até 90 dias', '91 a 180 dias', '181 a 365 dias', 'Mais de 1 ano']
+    .map((validade) => ({validade, pecas: d3.sum(estoque_hoje.filter((r) => r.validade === validade), (r) => +r.pecas)}))
+});
+
+// ---------- filtro por mês ----------
+dash.calc('mes_opcoes', {
+  title: 'Meses disponíveis',
+  description: 'Meses com pedidos na visão de pedidos, para o filtro.',
+  inputs: ['vendas_mes'],
+  fn: (vendas_mes) => Array.from(new Set(vendas_mes.map((r) => r.mes))).sort().map((mes) => ({mes}))
+});
+dash.calc('vendas_semana_f', {title: 'Pedidos por semana (filtrado)', description: 'Pedidos por semana, só as semanas que começam no mês escolhido.', inputs: ['vendas_semana'],
+  fn: (vendas_semana) => { const m = dash.params().mes || ''; return vendas_semana.filter((r) => !m || String(r.semana).slice(0, 7) === m); }});
+dash.calc('otd_semana_f', {title: 'OTD por semana (filtrado)', description: 'Entregas por semana, só as semanas que começam no mês escolhido.', inputs: ['otd_semana'],
+  fn: (otd_semana) => { const m = dash.params().mes || ''; return otd_semana.filter((r) => !m || String(r.semana).slice(0, 7) === m); }});
+dash.calc('otd_mes_f', {title: 'OTD por mês (filtrado)', description: 'Pedidos no prazo e com atraso por mês; OTD = no prazo ÷ pedidos.', inputs: ['otd_mensal'],
+  fn: (otd_mensal) => { const m = dash.params().mes || ''; return otd_mensal.filter((r) => !m || r.mes === m).map((r) => ({mes: r.mes, pedidos: +r.pedidos, no_prazo: +r.no_prazo, atrasados: +r.atrasados, otd: +r.pedidos ? +r.no_prazo / +r.pedidos : null})); }});
+dash.calc('fora_f', {title: 'Pedidos fora da métrica (filtrado)', description: 'Pedidos com data de entrega vencida na integração, no mês escolhido.', inputs: ['fora_metrica'],
+  fn: (fora_metrica) => { const m = dash.params().mes || ''; return fora_metrica.filter((r) => !m || r.mes === m); }});
+dash.calc('estoque_diario_f', {title: 'Estoque por dia (filtrado)', description: 'Estoque diário só dos dias do mês escolhido.', inputs: ['estoque_diario'],
+  fn: (estoque_diario) => { const m = dash.params().mes || ''; return estoque_diario.filter((r) => !m || String(r.data).slice(0, 7) === m); }});
+dash.draw('f_mes', (sel) => {
+  const d = dash.data('mes_opcoes');
+  const ms = d.status === 'ok' && Array.isArray(d.data) ? d.data.map((r) => r.mes) : [];
+  const cur = dash.params().mes || '';
+  if (cur && !ms.includes(cur)) ms.push(cur);
+  sel.replaceChildren(new Option('Todos os meses', ''), ...ms.map((m) => new Option(sf.mes(m), m)));
+  sel.value = cur;
+  sel.onchange = () => dash.setParams({mes: sel.value || ''});
+});
+dash.draw('h_per', (el) => { const d = dash.data('mes_opcoes'); const m = dash.params().mes || ''; el.textContent = (m ? 'Em ' + sf.mes(m) : 'Desde o go-live'); });
+
+// ---------- números do topo ----------
+function kd(field, fmt) {
+  return (el) => {
+    const k = dash.data('kpi');
+    if (k.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const r = k.status === 'ok' && k.data && k.data[0];
+    el.textContent = r && r[field] != null ? fmt(r[field]) : '—';
+  };
+}
+dash.draw('h_ped', kd('pedidos', (v) => sf.int(v)));
+dash.draw('h_val', kd('valor', (v) => sf.brlS(v)));
+dash.draw('h_otd', kd('otd', (v) => sf.pct(v)));
+dash.draw('k_ped', kd('pedidos', (v) => sf.int(v)));
+dash.draw('k_val', kd('valor', (v) => sf.brlS(v)));
+dash.draw('k_tic', kd('ticket', (v) => sf.brl2(v)));
+dash.draw('k_otd', kd('otd', (v) => sf.pct(v)));
+dash.draw('k_48', kd('pct_ate48', (v) => sf.pct(v)));
+dash.draw('k_est', kd('estoque_pecas', (v) => sf.numS(v)));
+dash.draw('k_estd', kd('estoque_data', (v) => sf.dm(v)));
+
+
+
+// ---------- NFs pendentes de recebimento ----------
+dash.calc('nf_resumo', {
+  title: 'Resumo das NFs pendentes',
+  description: 'Por tipo de nota: NFs pendentes, peças na NF, quantas estão em conferência e dias da mais antiga desde a inclusão no WMS.',
+  inputs: ['nf_receb'],
+  fn: (nf_receb) => ['Entrada', 'Devolução'].map((t) => { const g = nf_receb.filter((r) => r.tipo === t);
+    return {tipo: t, nfs: g.length, pecas_nf: d3.sum(g, (r) => r.pecas_nf), em_conferencia: g.filter((r) => r.situacao === 'Em conferência').length, max_dias: d3.max(g, (r) => r.dias_parado) ?? 0}; })
+});
+dash.calc('nf_lista', {
+  title: 'Lista de NFs pendentes',
+  description: 'NFs pendentes do tipo escolhido, da mais antiga para a mais nova.',
+  inputs: ['nf_receb'],
+  fn: (nf_receb) => { const t = dash.params().nf_tipo || ''; return nf_receb.filter((r) => !t || r.tipo === t).sort((a, b) => (b.dias_parado ?? 0) - (a.dias_parado ?? 0) || (a.tipo < b.tipo ? 1 : -1)); }
+});
+const nfK = (id, tipo, f) => dash.draw(id, (el) => { const d = dash.data('nf_resumo'); const r = selReady(d) ? d.data.find((x) => x.tipo === tipo) : null; el.textContent = r ? f(r) : '—'; });
+nfK('nf_k_ent', 'Entrada', (r) => sf.int(r.nfs));
+nfK('nf_k_ent_p', 'Entrada', (r) => sf.int(r.pecas_nf));
+nfK('nf_k_ent_d', 'Entrada', (r) => sf.int(r.max_dias));
+nfK('nf_k_dev', 'Devolução', (r) => sf.int(r.nfs));
+nfK('nf_k_dev_c', 'Devolução', (r) => sf.int(r.em_conferencia));
+nfK('nf_k_dev_d', 'Devolução', (r) => sf.int(r.max_dias));
+dash.draw('f_nf_tipo', (sel) => {
+  const cur = dash.params().nf_tipo || '';
+  sel.replaceChildren(...[['', 'Entrada e devolução'], ['Entrada', 'Entrada'], ['Devolução', 'Devolução']].map(([v, t]) => new Option(t, v)));
+  sel.value = cur; sel.onchange = () => dash.setParams({nf_tipo: sel.value || ''});
+});
+dash.draw('nf_lista_n', (el) => { const d = dash.data('nf_lista'); el.textContent = selReady(d) ? sf.int(d.data.length) + ' NFs' : ''; });
+const dBR = (v) => (v ? String(v).slice(8, 10) + '/' + String(v).slice(5, 7) + '/' + String(v).slice(2, 4) : '—');
+dash.draw('tb_nf', (el) => selTable(el, dash.data('nf_lista'), [['nf'], ['tipo'], ['situacao'], ['emissao', dBR], ['inclusao', dBR], ['dias_parado', (v) => (v == null ? '—' : sf.int(v)), (r) => (r.dias_parado > 5 ? 'bad' : '')],
+  ['skus', (v) => sf.int(v)], ['pecas_nf', (v) => sf.int(v)], ['pecas_recebidas', (v) => sf.int(v)]]));
+
+
+// ---------- insumos ----------
+dash.calc('ins_proj', {
+  title: 'Projeção de insumos',
+  description: 'Por insumo: disponível, consumo diário projetado (pedidos/dia × % da faixa de peças × volumes por pedido; fita = caixas ÷ 40), cobertura em dias, data em que acaba e reposição para 30 dias.',
+  inputs: ['ins_dropsize', 'ins_volumes', 'ins_estoque', 'ins_cadastro'],
+  fn: (ins_dropsize, ins_volumes, ins_estoque, ins_cadastro) => {
+    const REGRA = [[1, 2, '28119'], [3, 5, '58'], [6, 10, '60'], [11, 20, '13849'], [21, Infinity, '55']];
+    const FITA = '9320', CX_ROLO = 40, META = 30;
+    const ped30 = d3.sum(ins_dropsize, (r) => r.pedidos);
+    const corte = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const v30 = ins_volumes.filter((r) => r.dia >= corte);
+    const vpp = d3.sum(v30, (r) => r.pedidos_com_volume) ? d3.sum(v30, (r) => r.volumes) / d3.sum(v30, (r) => r.pedidos_com_volume) : 1;
+    const pdia = ped30 / 30;
+    const cons = new Map(); const uso = new Map();
+    REGRA.forEach(([de, ate, cod]) => { const n = d3.sum(ins_dropsize.filter((r) => r.pecas >= de && r.pecas <= ate), (r) => r.pedidos);
+      cons.set(cod, (cons.get(cod) || 0) + (ped30 ? n / ped30 : 0) * pdia * vpp);
+      uso.set(cod, (uso.has(cod) ? uso.get(cod) + '; ' : '') + (ate === Infinity ? de + '+ peças' : de + '–' + ate + ' peças')); });
+    const caixasDia = d3.sum([...cons.values()]);
+    cons.set(FITA, caixasDia / CX_ROLO); uso.set(FITA, 'Todas as caixas (' + CX_ROLO + ' por rolo)');
+    const est = new Map(ins_estoque.map((r) => [r.codigo, r]));
+    const nomes = new Map(ins_cadastro.map((r) => [r.codigo, r.nome]));
+    const cods = new Set([...nomes.keys(), ...est.keys()]);
+    const hoje = Date.now();
+    return [...cods].map((k) => {
+      const e = est.get(k) || {}; const disp = +e.disponivel || 0; const c = cons.get(k) || 0;
+      const cob = c > 0 ? disp / c : null;
+      const status = c <= 0 ? 'Fora da regra' : cob < 15 ? 'Crítico' : cob < META ? 'Repor' : 'OK';
+      return {codigo: k, nome: nomes.get(k) || k, regra: uso.get(k) || '—', disponivel: disp, outros: +e.outros || 0, consumo_dia: c, consumo_30: c * META,
+        cobertura: cob, data_ruptura: cob == null ? null : new Date(hoje + cob * 864e5).toISOString().slice(0, 10),
+        reposicao: c > 0 ? Math.max(0, Math.ceil(c * META - disp)) : 0, status, meta_dias: META};
+    }).sort((a, b) => (a.cobertura ?? 1e9) - (b.cobertura ?? 1e9));
+  }
+});
+dash.calc('ins_kpi', {
+  title: 'Indicadores de insumo',
+  description: 'Pedidos por dia, dropsize médio (peças ÷ pedidos) e volumes por pedido dos últimos 30 dias; insumos com cobertura abaixo da meta.',
+  inputs: ['ins_dropsize', 'ins_volumes', 'ins_proj'],
+  fn: (ins_dropsize, ins_volumes, ins_proj) => {
+    const ped = d3.sum(ins_dropsize, (r) => r.pedidos);
+    const corte = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const v30 = ins_volumes.filter((r) => r.dia >= corte);
+    const pv = d3.sum(v30, (r) => r.pedidos_com_volume);
+    return [{pedidos_dia: ped / 30, dropsize: ped ? d3.sum(ins_dropsize, (r) => r.pecas * r.pedidos) / ped : null, volumes_por_pedido: pv ? d3.sum(v30, (r) => r.volumes) / pv : null,
+      repor: ins_proj.filter((r) => r.status === 'Crítico' || r.status === 'Repor').length, meta_dias: 30}];
+  }
+});
+dash.calc('ins_faixas', {
+  title: 'Pedidos por faixa de peças',
+  description: 'Pedidos dos últimos 30 dias por faixa de peças, % do total, caixa da regra e caixas por dia projetadas.',
+  inputs: ['ins_dropsize', 'ins_proj'],
+  fn: (ins_dropsize, ins_proj) => {
+    const REGRA = [[1, 2, '28119'], [3, 5, '58'], [6, 10, '60'], [11, 20, '13849'], [21, Infinity, '55']];
+    const tot = d3.sum(ins_dropsize, (r) => r.pedidos); const nm = new Map(ins_proj.map((r) => [r.codigo, r]));
+    return REGRA.map(([de, ate, cod]) => { const n = d3.sum(ins_dropsize.filter((r) => r.pecas >= de && r.pecas <= ate), (r) => r.pedidos); const i = nm.get(cod);
+      const share = tot ? n / tot : 0; const totCons = i ? i.consumo_dia : 0;
+      return {faixa: ate === Infinity ? de + '+' : de + '–' + ate, pedidos: n, pct: share, caixa: i ? i.nome : cod, caixas_dia: totCons}; });
+  }
+});
+const insK = (id, f) => dash.draw(id, (el) => { const d = dash.data('ins_kpi'); el.textContent = selReady(d) && d.data.length ? f(d.data[0]) : '—'; });
+insK('ins_k_ped', (r) => sf.int(r.pedidos_dia));
+insK('ins_k_drop', (r) => (r.dropsize == null ? '—' : d3.format(',.1f')(r.dropsize)));
+insK('ins_k_vol', (r) => (r.volumes_por_pedido == null ? '—' : d3.format(',.2f')(r.volumes_por_pedido)));
+insK('ins_k_repor', (r) => sf.int(r.repor));
+insK('ins_k_meta', (r) => sf.int(r.meta_dias));
+const insSt = (r) => (r.status === 'Crítico' ? 'bad' : r.status === 'OK' ? 'ok' : '');
+const insN = (v) => (v == null ? '—' : v >= 100 ? sf.int(v) : d3.format(',.1f')(v));
+dash.draw('tb_ins', (el) => selTable(el, dash.data('ins_proj'), [['codigo'], ['nome', null, 'txt'], ['regra', null, 'txt'], ['disponivel', (v) => sf.int(v)], ['outros', (v) => sf.int(v)], ['consumo_dia', insN], ['consumo_30', (v) => sf.int(v)],
+  ['cobertura', (v) => (v == null ? '—' : sf.int(v)), (r) => (r.cobertura != null && r.cobertura < 15 ? 'bad' : '')], ['data_ruptura', (v) => (v ? String(v).slice(8, 10) + '/' + String(v).slice(5, 7) + '/' + String(v).slice(2, 4) : '—')],
+  ['reposicao', (v) => (v ? sf.int(v) : '—'), (r) => (r.reposicao > 0 ? 'bad' : '')], ['status', null, insSt]]));
+dash.draw('tb_ins_faixas', (el) => selTable(el, dash.data('ins_faixas'), [['faixa'], ['pedidos', (v) => sf.int(v)], ['pct', pc], ['caixa', null, 'txt'], ['caixas_dia', insN]]));
+window.INS_COR = ['#8866FF', '#3FC4EE', '#1A1A2E', '#B7A3FF', '#E11D48', '#6F86F9'];
+const insCx = (d) => d.data.filter((r) => r.consumo_dia > 0 && r.codigo !== '9320');
+dash.draw('ins_leg', (el) => { const d = dash.data('ins_proj'); el.replaceChildren(); if (!selReady(d)) return;
+  insCx(d).forEach((r, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sel-sw'; sw.style.background = INS_COR[i % INS_COR.length]; s.append(sw, r.nome); el.appendChild(s); }); });
+dash.draw('ch_ins_curva', (el) => {
+  const d = dash.data('ins_proj'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren(); const rows = insCx(d);
+  const W = el.clientWidth || 340, H = 260, mg = {t: 12, r: 12, b: 26, l: 52};
+  const x = d3.scaleLinear([0, 60], [mg.l, W - mg.r]);
+  const y = d3.scaleLinear([0, (d3.max(rows, (r) => r.disponivel) || 1) * 1.05], [H - mg.b, mg.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Estoque projetado de cada caixa nos próximos 60 dias');
+  y.ticks(4).forEach((v) => { svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', SC.grid); svg.append('text').attr('x', mg.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(sf.numS(v)); });
+  [0, 15, 30, 45, 60].forEach((v) => svg.append('text').attr('x', x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text(v === 0 ? 'hoje' : '+' + v + 'd'));
+  svg.append('line').attr('x1', x(30)).attr('x2', x(30)).attr('y1', mg.t).attr('y2', H - mg.b).attr('stroke', SC.n).attr('stroke-dasharray', '4 3');
+  const tip = selTip(el);
+  rows.forEach((r, i) => { const pts = d3.range(0, 61).map((t) => [t, Math.max(0, r.disponivel - r.consumo_dia * t)]);
+    svg.append('path').attr('d', d3.line((p) => x(p[0]), (p) => y(p[1]))(pts)).attr('fill', 'none').attr('stroke', INS_COR[i % INS_COR.length]).attr('stroke-width', 2.5)
+      .on('pointermove', (ev) => tip.show(ev, `${r.nome}: ${sf.int(r.disponivel)} hoje, −${insN(r.consumo_dia)}/dia, ${r.cobertura == null ? '—' : sf.int(r.cobertura) + ' dias'}`)).on('pointerleave', () => tip.hide()); });
+});
+dash.draw('ch_ins_ped', (el) => {
+  const d = dash.data('ins_volumes'); if (!selReady(d)) { selFail(el, d); return; }
+  const rows = d.data.slice().sort((a, b) => (a.dia < b.dia ? -1 : 1));
+  const corte = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  const r30 = rows.filter((r) => r.dia >= corte); const media = r30.length ? d3.sum(r30, (r) => r.pedidos) / 30 : 0;
+  selVBars(el, rows, {x: (r) => r.dia, y: (r) => r.pedidos, h: 230, label: () => '', xl: (r) => sf.dm(r.dia), tip: (r) => `${sf.dm(r.dia)}: ${sf.int(r.pedidos)} pedidos`, color: (r) => (r.dia >= corte ? SC.p : SC.pl), aria: 'Pedidos por dia no WMS nos últimos 60 dias'});
+  const svg = d3.select(el).select('svg'); const H = 230, ymax = (d3.max(rows, (r) => r.pedidos) || 1) * 1.15; const yy = (v) => (H - 26) - (v / ymax) * (H - 26 - 22);
+  const W = el.clientWidth || 340;
+  svg.append('line').attr('x1', 4).attr('x2', W - 4).attr('y1', yy(media)).attr('y2', yy(media)).attr('stroke', SC.n).attr('stroke-dasharray', '4 3');
+  svg.append('text').attr('class', 'lbl').attr('x', W - 6).attr('y', yy(media) - 6).attr('text-anchor', 'end').text('Média 30 dias: ' + sf.int(media) + '/dia');
+});
+
+
+dash.calc('ins_mes', {
+  title: 'Insumos por mês',
+  description: 'Por mês e insumo: consumo projetado (pedidos do mês por faixa de peças × volumes por pedido do mês, pela regra de caixas; fita = caixas ÷ 40), entradas (aumentos diários do estoque no WMS) e estoque no último dia do mês.',
+  inputs: ['ins_drop_mes', 'ins_vol_mes', 'ins_est_dia', 'ins_cadastro'],
+  fn: (ins_drop_mes, ins_vol_mes, ins_est_dia, ins_cadastro) => {
+    const REGRA = [[1, 2, '28119'], [3, 5, '58'], [6, 10, '60'], [11, 20, '13849'], [21, Infinity, '55']];
+    const m = dash.params().mes || '';
+    const nomes = new Map(ins_cadastro.map((r) => [r.codigo, r.nome]));
+    const vpp = new Map(ins_vol_mes.map((r) => [r.mes, r.pedidos_com_volume ? r.volumes / r.pedidos_com_volume : 1]));
+    const ent = new Map(), fim = new Map();
+    d3.groups(ins_est_dia, (r) => r.codigo).forEach(([cod, g]) => { g.sort((a, b) => (a.dia < b.dia ? -1 : 1));
+      g.forEach((r, i) => { const mes = r.dia.slice(0, 7); const k = mes + '|' + cod; if (i > 0) ent.set(k, (ent.get(k) || 0) + Math.max(0, r.pecas - g[i - 1].pecas)); fim.set(k, r.pecas); }); });
+    const meses = Array.from(new Set(ins_drop_mes.map((r) => r.mes))).sort().filter((x) => !m || x === m);
+    const cods = Array.from(new Set([...nomes.keys(), ...REGRA.map((r) => r[2]), '9320']));
+    const out = [];
+    meses.forEach((mes) => { const g = ins_drop_mes.filter((r) => r.mes === mes); const v = vpp.get(mes) || 1; const cons = new Map();
+      REGRA.forEach(([de, ate, cod]) => cons.set(cod, (cons.get(cod) || 0) + d3.sum(g.filter((r) => r.pecas >= de && r.pecas <= ate), (r) => r.pedidos) * v));
+      cons.set('9320', d3.sum(REGRA.map((r) => cons.get(r[2]) || 0)) / 40);
+      cods.forEach((cod) => { const k = mes + '|' + cod; const c = cons.get(cod) || 0, e = ent.get(k) || 0;
+        out.push({mes, codigo: cod, nome: nomes.get(cod) || cod, consumo: Math.round(c), entradas: e, saldo: Math.round(e - c), estoque_fim: fim.has(k) ? fim.get(k) : null}); }); });
+    return out;
+  }
+});
+dash.calc('ins_mes_resumo', {
+  title: 'Resumo mensal de insumos',
+  description: 'Por mês: pedidos, dropsize (peças ÷ pedidos), volumes por pedido, caixas projetadas, rolos de fita projetados e caixas que entraram no WMS.',
+  inputs: ['ins_drop_mes', 'ins_vol_mes', 'ins_mes'],
+  fn: (ins_drop_mes, ins_vol_mes, ins_mes) => {
+    const vm = new Map(ins_vol_mes.map((r) => [r.mes, r]));
+    return d3.groups(ins_mes, (r) => r.mes).map(([mes, g]) => { const d = ins_drop_mes.filter((r) => r.mes === mes); const ped = d3.sum(d, (r) => r.pedidos); const v = vm.get(mes);
+      const cx = g.filter((r) => r.codigo !== '9320');
+      return {mes, pedidos: ped, dropsize: ped ? d3.sum(d, (r) => r.pecas * r.pedidos) / ped : null, volumes_por_pedido: v && v.pedidos_com_volume ? v.volumes / v.pedidos_com_volume : null,
+        caixas: d3.sum(cx, (r) => r.consumo), rolos_fita: (g.find((r) => r.codigo === '9320') || {}).consumo || 0, entradas_caixas: d3.sum(cx, (r) => r.entradas)}; }).sort((a, b) => (a.mes < b.mes ? -1 : 1));
+  }
+});
+window.INS_MCOR = {'28119': '#8866FF', '58': '#3FC4EE', '60': '#1A1A2E', '13849': '#B7A3FF', '55': '#E11D48'};
+dash.draw('ins_mes_leg', (el) => { const d = dash.data('ins_mes'); el.replaceChildren(); if (!selReady(d)) return;
+  Object.keys(INS_MCOR).forEach((cod) => { const r = d.data.find((x) => x.codigo === cod); const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sel-sw'; sw.style.background = INS_MCOR[cod]; s.append(sw, r ? r.nome : cod); el.appendChild(s); }); });
+dash.draw('ch_ins_mes', (el) => {
+  const d = dash.data('ins_mes'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren();
+  const cods = Object.keys(INS_MCOR); const meses = Array.from(new Set(d.data.map((r) => r.mes))).sort();
+  const val = (mes, cod) => (d.data.find((r) => r.mes === mes && r.codigo === cod) || {}).consumo || 0;
+  const W = el.clientWidth || 340, H = 260, mg = {t: 20, r: 4, b: 26, l: 48};
+  const x = d3.scaleBand(meses, [mg.l, W - mg.r]).padding(0.3);
+  const tot = (mes) => d3.sum(cods, (c) => val(mes, c));
+  const y = d3.scaleLinear([0, (d3.max(meses, tot) || 1) * 1.1], [H - mg.b, mg.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Caixas projetadas por mês e tipo');
+  y.ticks(4).forEach((v) => { svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', SC.grid); svg.append('text').attr('x', mg.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(sf.numS(v)); });
+  const tip = selTip(el);
+  meses.forEach((mes) => { let acc = 0; cods.forEach((c) => { const v = val(mes, c); const nm = (d.data.find((r) => r.codigo === c) || {}).nome || c;
+      svg.append('rect').attr('x', x(mes)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).attr('fill', INS_MCOR[c])
+        .on('pointermove', (ev) => tip.show(ev, `${sf.mes(mes)} · ${nm}: ${sf.int(v)}`)).on('pointerleave', () => tip.hide()); acc += v; });
+    svg.append('text').attr('class', 'lbl').attr('x', x(mes) + x.bandwidth() / 2).attr('y', y(acc) - 6).attr('text-anchor', 'middle').text(sf.numS(acc));
+    svg.append('text').attr('x', x(mes) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(sf.mes(mes)); });
+});
+dash.draw('tb_ins_mes_resumo', (el) => selTable(el, dash.data('ins_mes_resumo'), [['mes', sf.mes], ['pedidos', (v) => sf.int(v)], ['dropsize', (v) => (v == null ? '—' : d3.format(',.1f')(v))], ['volumes_por_pedido', (v) => (v == null ? '—' : d3.format(',.2f')(v))],
+  ['caixas', (v) => sf.int(v)], ['rolos_fita', (v) => sf.int(v)], ['entradas_caixas', (v) => sf.int(v)]]));
+dash.draw('tb_ins_mes', (el) => selTable(el, dash.data('ins_mes'), [['mes', sf.mes], ['nome', null, 'txt'], ['consumo', (v) => sf.int(v)], ['entradas', (v) => sf.int(v)], ['saldo', (v) => sf.int(v), (r) => (r.saldo < 0 ? 'bad' : '')], ['estoque_fim', (v) => (v == null ? '—' : sf.int(v))]]));
+
+
+// ---------- ocorrências e clima ----------
+dash.calc('ocor_f', {
+  title: 'Ocorrências no período',
+  description: 'Ocorrências de transporte do mês escolhido (ou de todo o período).',
+  inputs: ['ocorrencias'],
+  fn: (ocorrencias) => { const m = dash.params().mes || ''; return ocorrencias.filter((r) => !m || r.mes === m); }
+});
+dash.calc('ocor_kpi', {
+  title: 'Indicadores de ocorrências e clima',
+  description: 'Pedidos e atrasados com ocorrência de clima; % dos atrasos totais (otd_mensal) que tiveram ocorrência de clima e qualquer ocorrência.',
+  inputs: ['ocor_f', 'otd_mensal'],
+  fn: (ocor_f, otd_mensal) => { const m = dash.params().mes || ''; const at = d3.sum(otd_mensal.filter((r) => !m || r.mes === m), (r) => +r.atrasados);
+    const cl = ocor_f.filter((r) => r.grupo === 'Clima');
+    return [{clima_pedidos: d3.sum(cl, (r) => r.pedidos), clima_atrasados: d3.sum(cl, (r) => r.atrasados), clima_pct_atrasos: at ? d3.sum(cl, (r) => r.atrasados) / at : null,
+      ocorrencias: d3.sum(ocor_f, (r) => r.pedidos), ocorrencias_pct_atrasos: at ? d3.sum(ocor_f, (r) => r.atrasados) / at : null}]; }
+});
+dash.calc('ocor_grupos', {
+  title: 'Ocorrências por grupo',
+  description: 'Pedidos e atrasados por grupo de ocorrência; % dos atrasos = atrasados do grupo ÷ todos os atrasos do período.',
+  inputs: ['ocor_f', 'otd_mensal'],
+  fn: (ocor_f, otd_mensal) => { const m = dash.params().mes || ''; const at = d3.sum(otd_mensal.filter((r) => !m || r.mes === m), (r) => +r.atrasados);
+    return d3.groups(ocor_f, (r) => r.grupo).map(([grupo, g]) => ({grupo, pedidos: d3.sum(g, (r) => r.pedidos), atrasados: d3.sum(g, (r) => r.atrasados), pct_atrasos: at ? d3.sum(g, (r) => r.atrasados) / at : null}))
+      .sort((a, b) => b.pedidos - a.pedidos); }
+});
+dash.calc('ocor_clima', {
+  title: 'Ocorrências de clima',
+  description: 'Linhas de ocorrência do grupo Clima por mês, transportadora, UF e tipo.',
+  inputs: ['ocor_f'],
+  fn: (ocor_f) => ocor_f.filter((r) => r.grupo === 'Clima').map(({grupo, ...r}) => r).sort((a, b) => (a.mes < b.mes ? 1 : a.mes > b.mes ? -1 : b.pedidos - a.pedidos))
+});
+const ocK = (id, f) => dash.draw(id, (el) => { const d = dash.data('ocor_kpi'); el.textContent = selReady(d) && d.data.length ? f(d.data[0]) : '—'; });
+ocK('oc_k_clima', (r) => sf.int(r.clima_pedidos));
+ocK('oc_k_clima_at', (r) => sf.int(r.clima_atrasados));
+ocK('oc_k_pct', (r) => (r.clima_pct_atrasos == null ? '—' : d3.format('.2%')(r.clima_pct_atrasos)));
+ocK('oc_k_total', (r) => sf.int(r.ocorrencias));
+ocK('oc_k_total_pct', (r) => pc(r.ocorrencias_pct_atrasos));
+dash.draw('tb_oc_grupos', (el) => selTable(el, dash.data('ocor_grupos'), [['grupo'], ['pedidos', (v) => sf.int(v)], ['atrasados', (v) => sf.int(v)], ['pct_atrasos', (v) => (v == null ? '—' : d3.format('.2%')(v))]]));
+dash.draw('tb_oc_clima', (el) => { const d = dash.data('ocor_clima');
+  if (selReady(d) && !d.data.length) { el.replaceChildren(); const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.style.textAlign = 'left'; td.textContent = 'Nenhuma ocorrência de clima no período.'; return; }
+  selTable(el, d, [['mes', sf.mes], ['transportadora', null, 'txt'], ['uf'], ['ocorrencia', null, 'txt'], ['pedidos', (v) => sf.int(v)], ['atrasados', (v) => sf.int(v)]]); });
+
+
+dash.calc('ins_est_dia_f', {
+  title: 'Estoque de insumos por dia (filtrado)',
+  description: 'Estoque diário de cada insumo no mês escolhido (ou todo o período), com o nome do cadastro.',
+  inputs: ['ins_est_dia', 'ins_cadastro'],
+  fn: (ins_est_dia, ins_cadastro) => { const m = dash.params().mes || ''; const nm = new Map(ins_cadastro.map((r) => [r.codigo, r.nome]));
+    return ins_est_dia.filter((r) => !m || r.dia.slice(0, 7) === m).map((r) => ({...r, nome: nm.get(r.codigo) || r.codigo})); }
+});
+window.INS_ECOR = {'28119': '#8866FF', '58': '#3FC4EE', '60': '#1A1A2E', '13849': '#B7A3FF', '55': '#E11D48', '13848': '#6F86F9', '13851': '#94A3B8', '9320': '#F59E0B'};
+dash.draw('ins_est_leg', (el) => { const d = dash.data('ins_est_dia_f'); el.replaceChildren(); if (!selReady(d)) return;
+  const nm = new Map(d.data.map((r) => [r.codigo, r.nome]));
+  Object.keys(INS_ECOR).filter((c) => nm.has(c)).forEach((c) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'sel-sw'; sw.style.background = INS_ECOR[c]; s.append(sw, nm.get(c) + (c === '9320' ? ' (rolos)' : '')); el.appendChild(s); }); });
+dash.draw('ch_ins_est', (el) => {
+  const d = dash.data('ins_est_dia_f'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren();
+  const pd = d3.utcParse('%Y-%m-%d');
+  const g = d3.groups(d.data, (r) => r.codigo).map(([c, rs]) => [c, rs.map((r) => ({t: pd(r.dia), v: r.pecas, n: r.nome})).sort((a, b) => a.t - b.t)]);
+  const all = g.flatMap(([, rs]) => rs);
+  if (!all.length) { const p = document.createElement('p'); p.className = 'sel-msg'; p.textContent = 'Sem dados no período.'; el.appendChild(p); return; }
+  const W = el.clientWidth || 340, H = 260, mg = {t: 10, r: 8, b: 24, l: 52};
+  const x = d3.scaleUtc(d3.extent(all, (r) => r.t), [mg.l, W - mg.r]);
+  const y = d3.scaleLinear([0, (d3.max(all, (r) => r.v) || 1) * 1.05], [H - mg.b, mg.t]).nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Estoque de cada insumo por dia');
+  svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(sf.numS).tickSize(-(W - mg.l - mg.r))).call((gg) => { gg.select('.domain').remove(); gg.selectAll('line').attr('stroke', SC.grid); });
+  svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 100))).tickFormat(d3.utcFormat('%d/%m'))).call((gg) => { gg.select('.domain').attr('stroke', SC.grid); gg.selectAll('line').attr('stroke', SC.grid); });
+  const tip = selTip(el);
+  g.forEach(([c, rs]) => { svg.append('path').datum(rs).attr('d', d3.line().curve(d3.curveStepAfter).x((r) => x(r.t)).y((r) => y(r.v))).attr('fill', 'none').attr('stroke', INS_ECOR[c] || SC.mu).attr('stroke-width', 2)
+    .on('pointermove', (ev) => { const [mx] = d3.pointer(ev); const r = rs[d3.bisector((q) => q.t).center(rs, x.invert(mx))]; if (r) tip.show(ev, `${r.n}: ${sf.int(r.v)} em ${d3.utcFormat('%d/%m')(r.t)}`); }).on('pointerleave', () => tip.hide()); });
+});
+
+
+// ---------- chamados pela data do pedido ----------
+dash.calc('cu_ped', {
+  title: 'Chamados com data do pedido',
+  description: 'Cada chamado com número de pedido ganha o dia do pedido: o dia com mais pedidos no bloco de mil números do pedido (ped_blocos). Filtrado pelo mês do pedido.',
+  inputs: ['clickup', 'ped_blocos'],
+  fn: (clickup, ped_blocos) => {
+    const m = dash.params().mes || '';
+    const best = new Map();
+    ped_blocos.forEach((r) => { const b = best.get(r.bloco); if (!b || r.pedidos > b.pedidos) best.set(r.bloco, r); });
+    const seg = (d) => { const t = new Date(d + 'T12:00:00Z'); const w = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - w); return t.toISOString().slice(0, 10); };
+    return clickup.filter((r) => r.pedido).map((r) => { const b = best.get(String(r.pedido).slice(0, 7)); if (!b) return null;
+      return {id: r.id, pedido: r.pedido, dia_pedido: b.dia, semana_pedido: seg(b.dia), mes_pedido: b.dia.slice(0, 7), categoria_sac: r.categoria_sac, area: r.area, status: r.status}; })
+      .filter((r) => r && (!m || r.mes_pedido === m));
+  }
+});
+dash.calc('cu_ped_semana', {
+  title: 'Chamados por semana do pedido',
+  description: 'Por semana do pedido (segunda): chamados, pedidos da semana (ped_blocos) e chamados a cada mil pedidos.',
+  inputs: ['cu_ped', 'ped_blocos'],
+  fn: (cu_ped, ped_blocos) => {
+    const m = dash.params().mes || '';
+    const seg = (d) => { const t = new Date(d + 'T12:00:00Z'); const w = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - w); return t.toISOString().slice(0, 10); };
+    const ped = d3.rollup(ped_blocos, (g) => d3.sum(g, (r) => r.pedidos), (r) => seg(r.dia));
+    const ch = d3.rollup(cu_ped, (g) => g.length, (r) => r.semana_pedido);
+    return Array.from(new Set([...ped.keys()])).filter((s) => !m || s.slice(0, 7) === m).sort()
+      .map((s) => { const p = ped.get(s) || 0, c = ch.get(s) || 0; return {semana: s, pedidos: p, chamados: c, por_mil: p ? c / p * 1000 : null}; });
+  }
+});
+dash.calc('cu_ped_dias', {
+  title: 'Dias de pedido com mais chamados',
+  description: 'Os 10 dias de pedido com mais chamados, com pedidos do dia, chamados a cada mil pedidos e as duas Categorias SAC mais comuns.',
+  inputs: ['cu_ped', 'ped_blocos'],
+  fn: (cu_ped, ped_blocos) => {
+    const ped = d3.rollup(ped_blocos, (g) => d3.sum(g, (r) => r.pedidos), (r) => r.dia);
+    return d3.groups(cu_ped, (r) => r.dia_pedido).map(([dia, g]) => { const p = ped.get(dia) || 0;
+      const top = d3.groups(g.filter((r) => r.categoria_sac !== 'Sem categoria'), (r) => r.categoria_sac).sort((a, b) => b[1].length - a[1].length).slice(0, 2).map(([c, x]) => c + ' (' + x.length + ')').join(', ');
+      return {dia, pedidos: p, chamados: g.length, por_mil: p ? g.length / p * 1000 : null, principais: top || '—'}; })
+      .sort((a, b) => b.chamados - a.chamados).slice(0, 10);
+  }
+});
+dash.calc('cu_ped_cat', {
+  title: 'Assuntos por mês do pedido',
+  description: 'Chamados por Categoria SAC (linhas) e mês do pedido (colunas m_AAAA-MM), com total.',
+  inputs: ['cu_ped'],
+  fn: (cu_ped) => { const meses = Array.from(new Set(cu_ped.map((r) => r.mes_pedido))).sort();
+    return d3.groups(cu_ped, (r) => r.categoria_sac).map(([categoria, g]) => { const o = {categoria, total: g.length}; meses.forEach((mm) => { o['m_' + mm] = g.filter((r) => r.mes_pedido === mm).length; }); return o; })
+      .sort((a, b) => b.total - a.total); }
+});
+dash.calc('cu_ped_kpi', {
+  title: 'Indicadores de chamados pela data do pedido',
+  description: 'Chamados ligados a um pedido e % do total; semana de pedido com mais chamados; chamados a cada mil pedidos no período.',
+  inputs: ['clickup', 'cu_ped', 'cu_ped_semana'],
+  fn: (clickup, cu_ped, cu_ped_semana) => {
+    const pior = cu_ped_semana.slice().sort((a, b) => b.chamados - a.chamados)[0];
+    const ped = d3.sum(cu_ped_semana, (r) => r.pedidos);
+    return [{ligados: cu_ped.length, pct_ligados: clickup.length ? cu_ped.length / clickup.length : null, pior_semana: pior ? pior.semana : null, pior_semana_chamados: pior ? pior.chamados : null,
+      pior_semana_por_mil: pior ? pior.por_mil : null, por_mil: ped ? cu_ped.length / ped * 1000 : null}];
+  }
+});
+const cupK = (id, f) => dash.draw(id, (el) => { const d = dash.data('cu_ped_kpi'); el.textContent = selReady(d) && d.data.length ? f(d.data[0]) : '—'; });
+const f1 = (v) => (v == null ? '—' : d3.format(',.1f')(v));
+cupK('cup_k_lig', (r) => sf.int(r.ligados));
+cupK('cup_k_pct', (r) => pc(r.pct_ligados));
+cupK('cup_k_sem', (r) => (r.pior_semana ? sf.dm(r.pior_semana) : '—'));
+cupK('cup_k_sem_n', (r) => (r.pior_semana_chamados == null ? '—' : sf.int(r.pior_semana_chamados)));
+cupK('cup_k_sem_m', (r) => f1(r.pior_semana_por_mil));
+cupK('cup_k_mil', (r) => f1(r.por_mil));
+dash.draw('ch_cup_sem', (el) => { const d = dash.data('cu_ped_semana'); if (!selReady(d)) { selFail(el, d); return; }
+  const mx = d3.max(d.data, (r) => r.chamados) || 0;
+  selVBars(el, d.data, {x: (r) => r.semana, y: (r) => r.chamados, h: 240, label: (r) => sf.int(r.chamados), xl: (r) => sf.dm(r.semana),
+    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${sf.int(r.chamados)} chamados · ${sf.int(r.pedidos)} pedidos · ${f1(r.por_mil)} por mil`,
+    color: (r) => (r.chamados === mx ? SC.red : SC.p), aria: 'Chamados por semana do pedido'}); });
+dash.draw('tb_cup_dias', (el) => selTable(el, dash.data('cu_ped_dias'), [['dia', (v) => sf.dm(v) + '/' + String(v).slice(2, 4)], ['pedidos', (v) => sf.int(v)], ['chamados', (v) => sf.int(v)], ['por_mil', f1], ['principais', null, 'txt']]));
+const cupMeses = (d) => (selReady(d) && d.data.length ? Object.keys(d.data[0]).filter((k) => k.startsWith('m_')).sort() : []);
+dash.draw('th_cup_cat', (el) => { const d = dash.data('cu_ped_cat'); el.replaceChildren(); const tr = el.insertRow();
+  const th = (t, f) => { const c = document.createElement('th'); c.textContent = t; c.setAttribute('data-field', f); tr.appendChild(c); };
+  th('Categoria SAC', 'categoria'); cupMeses(d).forEach((k) => th(sf.mes(k.slice(2)), k)); th('Total', 'total'); });
+dash.draw('tb_cup_cat', (el) => { const d = dash.data('cu_ped_cat'); const ms = cupMeses(d);
+  selTable(el, d, [['categoria', null, 'txt'], ...ms.map((k) => [k, (v) => (v ? sf.int(v) : '—')]), ['total', (v) => sf.int(v)]]); });
+
+// ---------- curva ABC ----------
+dash.calc('abc', {
+  title: 'Curva ABC por SKU',
+  description: 'Uma linha por SKU com saída ou estoque. Curva pela receita de 90 dias (A até 80% acumulado, B até 95%, C o resto); giro = saídas ÷ 90; cobertura = disponível ÷ giro; reposição = disponível − giro × dias de cobertura da curva.',
+  inputs: ['abc_saidas', 'abc_estoque'],
+  fn: (abc_saidas, abc_estoque) => {
+    const ABC_META = {A: {seg: 7, cob: 15}, B: {seg: 10, cob: 30}, C: {seg: 15, cob: 60}};
+    const est = new Map(abc_estoque.map((r) => [r.sku, r]));
+    const sai = new Map(abc_saidas.map((r) => [r.sku, r]));
+    const total = d3.sum(abc_saidas, (r) => Math.max(0, r.receita));
+    const ord = abc_saidas.filter((r) => r.receita > 0).sort((a, b) => b.receita - a.receita);
+    const curva = new Map(); let acc = 0;
+    ord.forEach((r) => { const antes = acc / total; acc += r.receita; curva.set(r.sku, {c: antes < 0.8 ? 'A' : antes < 0.95 ? 'B' : 'C', acum: acc / total}); });
+    const skus = new Set([...sai.keys(), ...est.keys()]);
+    const out = [];
+    skus.forEach((k) => {
+      const s = sai.get(k) || {}, e = est.get(k) || {};
+      const qtd = +s.qtd_total || 0, disp = +e.disponivel || 0, outros = +e.outros || 0;
+      if (qtd <= 0 && disp + outros <= 0) return;
+      const cv = curva.get(k); const c = cv ? cv.c : 'C'; const m = ABC_META[c];
+      const giro = qtd / 90;
+      const cob = giro > 0 ? disp / giro : null;
+      let status;
+      if (giro <= 0) status = 'Sem giro';
+      else if (disp <= 0) status = 'Ruptura';
+      else if (cob < m.seg) status = 'Repor urgente';
+      else if (cob < m.cob) status = 'Repor';
+      else if (cob > 2 * m.cob) status = 'Excesso';
+      else status = 'OK';
+      out.push({sku: k, produto: s.produto || '', curva: c, receita: +s.receita || 0, pct_acum: cv ? cv.acum : null, qtd_total: qtd, qtd_venda: +s.qtd_venda || 0,
+        giro_dia: giro, disponivel: disp, empenho: +e.empenho || 0, outros, cobertura: cob, seguranca: m.seg, meta: m.cob,
+        reposicao: giro > 0 ? Math.round(disp - giro * m.cob) : Math.round(disp), status, data_estoque: e.data || null});
+    });
+    return out.sort((a, b) => b.receita - a.receita);
+  }
+});
+dash.calc('abc_kpi', {
+  title: 'Indicadores da curva ABC',
+  description: 'Contagens de SKUs por curva e por status de reposição; % dos SKUs vendidos que são curva A.',
+  inputs: ['abc', 'abc_estoque'],
+  fn: (abc, abc_estoque) => {
+    const vend = abc.filter((r) => r.receita > 0);
+    const a = abc.filter((r) => r.curva === 'A').length;
+    const rep = abc.filter((r) => ['Ruptura', 'Repor urgente', 'Repor'].includes(r.status));
+    const data = abc_estoque.length ? abc_estoque[0].data : null;
+    const fim = new Date(); fim.setDate(fim.getDate() - 1); const ini = new Date(); ini.setDate(ini.getDate() - 90);
+    const f = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+    return [{skus_a: a, pct_skus_a: vend.length ? a / vend.length : null, repor: rep.length, repor_a: rep.filter((r) => r.curva === 'A').length,
+      ruptura: abc.filter((r) => r.status === 'Ruptura').length, excesso_sem_giro: abc.filter((r) => r.status === 'Excesso' || r.status === 'Sem giro').length,
+      sem_giro: abc.filter((r) => r.status === 'Sem giro').length, periodo: f(ini) + ' a ' + f(fim) + (data ? '; estoque de ' + String(data).slice(8, 10) + '/' + String(data).slice(5, 7) : '')}];
+  }
+});
+dash.calc('abc_resumo', {
+  title: 'Resumo por curva',
+  description: 'Por curva: SKUs, % da receita de 90 dias, saídas, giro diário somado, disponível, cobertura mediana e SKUs por status.',
+  inputs: ['abc'],
+  fn: (abc) => {
+    const tot = d3.sum(abc, (r) => r.receita);
+    return ['A', 'B', 'C'].map((c) => {
+      const g = abc.filter((r) => r.curva === c);
+      const n = (s) => g.filter((r) => s.includes(r.status)).length;
+      return {curva: c, skus: g.length, pct_receita: tot ? d3.sum(g, (r) => r.receita) / tot : null, saidas: d3.sum(g, (r) => r.qtd_total), giro_dia: d3.sum(g, (r) => r.giro_dia),
+        disponivel: d3.sum(g, (r) => r.disponivel), cobertura_mediana: d3.median(g.filter((r) => r.cobertura != null), (r) => r.cobertura) ?? null,
+        ruptura: n(['Ruptura']), repor: n(['Repor urgente', 'Repor']), ok: n(['OK']), excesso: n(['Excesso', 'Sem giro'])};
+    });
+  }
+});
+dash.calc('abc_lista', {
+  title: 'Lista de SKUs da curva ABC',
+  description: 'SKUs filtrados pela curva e pelo status escolhidos; ordem: status mais crítico primeiro, depois maior receita.',
+  inputs: ['abc'],
+  fn: (abc) => {
+    const ABC_ORD = {'Ruptura': 0, 'Repor urgente': 1, 'Repor': 2, 'OK': 3, 'Excesso': 4, 'Sem giro': 5};
+    const p = dash.params(); const c = p.abc_curva || '', s = p.abc_status || '';
+    return abc.filter((r) => (!c || r.curva === c) && (!s || r.status === s))
+      .sort((a, b) => (ABC_ORD[a.status] - ABC_ORD[b.status]) || (a.curva < b.curva ? -1 : a.curva > b.curva ? 1 : 0) || (b.receita - a.receita));
+  }
+});
+const abcK = (id, f) => dash.draw(id, (el) => { const d = dash.data('abc_kpi'); if (!selReady(d) || !d.data.length) { el.textContent = '—'; return; } el.textContent = f(d.data[0]); });
+abcK('abc_k_a', (r) => sf.int(r.skus_a));
+abcK('abc_k_a_pct', (r) => (r.pct_skus_a == null ? '—' : sf.pct0(r.pct_skus_a)));
+abcK('abc_k_repor', (r) => sf.int(r.repor));
+abcK('abc_k_repor_a', (r) => sf.int(r.repor_a));
+abcK('abc_k_rupt', (r) => sf.int(r.ruptura));
+abcK('abc_k_exc', (r) => sf.int(r.excesso_sem_giro));
+abcK('abc_k_semgiro', (r) => sf.int(r.sem_giro));
+abcK('abc_periodo', (r) => r.periodo);
+window.ABC_COR = {A: '#8866FF', B: '#3FC4EE', C: '#B7A3FF'};
+dash.draw('ch_abc', (el) => {
+  const d = dash.data('abc'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren();
+  const rows = d.data.filter((r) => r.pct_acum != null).sort((a, b) => a.pct_acum - b.pct_acum);
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'sel-msg'; p.textContent = 'Sem vendas nos últimos 90 dias.'; el.appendChild(p); return; }
+  const W = el.clientWidth || 340, H = 260, mg = {t: 12, r: 8, b: 26, l: 40};
+  const x = d3.scaleBand(rows.map((r) => r.sku), [mg.l, W - mg.r]).padding(0.1);
+  const y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Receita acumulada por SKU, ordenada da maior para a menor');
+  [0, 0.25, 0.5, 0.75, 1].forEach((v) => { svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', SC.grid); svg.append('text').attr('x', mg.l - 6).attr('y', y(v) + 4).attr('text-anchor', 'end').text(sf.pct0(v)); });
+  const tip = selTip(el);
+  svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.sku)).attr('width', Math.max(1, x.bandwidth())).attr('y', (r) => y(r.pct_acum)).attr('height', (r) => y(0) - y(r.pct_acum))
+    .attr('fill', (r) => ABC_COR[r.curva])
+    .on('pointermove', (ev, r) => tip.show(ev, `${r.sku} · ${r.produto.slice(0, 40)} · curva ${r.curva} · ${sf.brlS(r.receita)} · acumulado ${sf.pct(r.pct_acum)}`)).on('pointerleave', () => tip.hide());
+  [[0.8, '80%'], [0.95, '95%']].forEach(([v, t]) => { svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', SC.n).attr('stroke-dasharray', '4 3'); });
+  const cnt = d3.rollup(rows, (g) => g.length, (r) => r.curva);
+  let xi = mg.l; ['A', 'B', 'C'].forEach((c) => { const n = cnt.get(c) || 0; if (!n) return; const w = n * x.step(); svg.append('text').attr('class', 'lbl').attr('x', xi + w / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(`${c}: ${n} SKUs`); xi += w; });
+});
+dash.draw('tb_abc_resumo', (el) => selTable(el, dash.data('abc_resumo'), [['curva'], ['skus', (v) => sf.int(v)], ['pct_receita', pc], ['saidas', (v) => sf.int(v)], ['giro_dia', (v) => sf.int(v)], ['disponivel', (v) => sf.int(v)],
+  ['cobertura_mediana', (v) => (v == null ? '—' : sf.int(v) + ' dias')], ['ruptura', (v) => sf.int(v), (r) => (r.ruptura ? 'bad' : '')], ['repor', (v) => sf.int(v)], ['ok', (v) => sf.int(v)], ['excesso', (v) => sf.int(v)]]));
+const abcSel = (id, key, opts) => dash.draw(id, (sel) => {
+  const cur = dash.params()[key] || '';
+  sel.replaceChildren(...opts.map(([v, t]) => new Option(t, v)));
+  sel.value = cur;
+  sel.onchange = () => dash.setParams({[key]: sel.value || ''});
+});
+abcSel('f_abc_curva', 'abc_curva', [['', 'Todas'], ['A', 'A'], ['B', 'B'], ['C', 'C']]);
+abcSel('f_abc_status', 'abc_status', [['', 'Todos'], ['Ruptura', 'Ruptura'], ['Repor urgente', 'Repor urgente'], ['Repor', 'Repor'], ['OK', 'OK'], ['Excesso', 'Excesso'], ['Sem giro', 'Sem giro']]);
+dash.draw('abc_lista_n', (el) => { const d = dash.data('abc_lista'); el.textContent = selReady(d) ? sf.int(d.data.length) + ' SKUs' : ''; });
+const stCls = (r) => (r.status === 'Ruptura' || r.status === 'Repor urgente' ? 'bad' : r.status === 'OK' ? 'ok' : '');
+dash.draw('tb_abc_lista', (el) => selTable(el, dash.data('abc_lista'), [['sku'], ['produto', (v) => v || '—', 'txt'], ['curva'], ['receita', (v) => sf.brl(v)], ['qtd_total', (v) => sf.int(v)],
+  ['giro_dia', (v) => (v >= 10 ? sf.int(v) : d3.format(',.1f')(v))], ['disponivel', (v) => sf.int(v)], ['empenho', (v) => sf.int(v)], ['outros', (v) => sf.int(v)],
+  ['cobertura', (v) => (v == null ? '—' : sf.int(v))], ['meta', (v) => sf.int(v)], ['reposicao', (v) => sf.int(v), (r) => (r.reposicao < 0 ? 'bad' : '')], ['status', null, stCls]]));
+
+// ---------- auxiliares de gráfico ----------
+window.selTip = (box) => {
+  let t = box.querySelector('.sel-tip');
+  if (!t) { t = document.createElement('div'); t.className = 'sel-tip'; t.hidden = true; box.appendChild(t); }
+  return {
+    show(ev, text) { const r = box.getBoundingClientRect(); t.textContent = text; t.hidden = false;
+      let x = ev.clientX - r.left + 10; if (x + t.offsetWidth > r.width) x = r.width - t.offsetWidth - 4;
+      t.style.left = Math.max(0, x) + 'px'; t.style.top = Math.max(0, ev.clientY - r.top - 38) + 'px'; },
+    hide() { t.hidden = true; }
+  };
+};
+window.selFail = (el, d) => {
+  el.replaceChildren();
+  const p = document.createElement('p'); p.className = 'sel-msg';
+  p.textContent = d.status === 'error' ? 'Não foi possível carregar estes dados do Metabase.' : '—';
+  el.appendChild(p);
+};
+window.selReady = (d) => d.status === 'ok' && Array.isArray(d.data);
+
+// barras verticais
+window.selVBars = (el, rows, o) => {
+  el.replaceChildren();
+  const W = el.clientWidth || 340, H = o.h || 230, mg = {t: 22, r: 4, b: 26, l: 4};
+  const x = d3.scaleBand(rows.map(o.x), [mg.l, W - mg.r]).padding(0.25);
+  const ymax = d3.max(rows, o.y) || 1;
+  const y = d3.scaleLinear([0, ymax * 1.15], [H - mg.b, mg.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+  const tip = selTip(el);
+  svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => x(o.x(r))).attr('width', x.bandwidth())
+    .attr('y', (r) => y(o.y(r))).attr('height', (r) => Math.max(0, y(0) - y(o.y(r)))).attr('rx', 3)
+    .attr('fill', (r) => o.color ? o.color(r) : SC.p)
+    .on('pointermove', (ev, r) => tip.show(ev, o.tip(r))).on('pointerleave', () => tip.hide());
+  const lw = o.labelMin || 30;
+  svg.selectAll('text.lbl').data(rows).join('text').attr('class', 'lbl').attr('text-anchor', 'middle')
+    .attr('x', (r) => x(o.x(r)) + x.bandwidth() / 2).attr('y', (r) => y(o.y(r)) - 6).text((r) => x.bandwidth() + 8 >= lw ? o.label(r) : '');
+  const every = Math.ceil(rows.length / Math.max(1, Math.floor(W / 52)));
+  svg.selectAll('text.ax').data(rows).join('text').attr('class', 'ax').attr('text-anchor', 'middle')
+    .attr('x', (r) => x(o.x(r)) + x.bandwidth() / 2).attr('y', H - 8).text((r, i) => (i % every === 0 ? o.xl(r) : ''));
+};
+
+// barras horizontais
+window.selHBars = (el, rows, o) => {
+  el.replaceChildren();
+  const W = el.clientWidth || 340, step = 40, H = rows.length * step;
+  const x = d3.scaleLinear([0, d3.max(rows, o.v) || 1], [0, Math.max(60, W - 90)]);
+  const tip = selTip(el);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+  rows.forEach((r, i) => {
+    const y0 = i * step;
+    svg.append('text').attr('class', 'lbl').attr('x', 0).attr('y', y0 + 12).text(o.label(r) + (o.note ? ' · ' + o.note(r) : ''));
+    svg.append('rect').attr('x', 0).attr('y', y0 + 17).attr('height', 15).attr('width', Math.max(1, x(o.v(r)))).attr('rx', 2)
+      .attr('fill', o.color ? o.color(r) : SC.p)
+      .on('pointermove', (ev) => tip.show(ev, `${o.label(r)}: ${o.fmt(o.v(r))}`)).on('pointerleave', () => tip.hide());
+    svg.append('text').attr('x', x(o.v(r)) + 6).attr('y', y0 + 29).text(o.fmt(o.v(r)));
+  });
+};
+
+// tabela
+window.selTable = (el, d, cols) => {
+  el.replaceChildren();
+  if (!selReady(d)) { const tr = el.insertRow(); const td = tr.insertCell(); td.colSpan = cols.length; td.textContent = d.status === 'error' ? 'Não foi possível carregar.' : '—'; return; }
+  d.data.forEach((r) => { const tr = el.insertRow(); cols.forEach(([c, f, cls]) => { const td = tr.insertCell(); const k = typeof cls === 'function' ? cls(r) : cls; if (k) td.className = k; td.textContent = f ? f(r[c], r) : (r[c] ?? ''); }); });
+};
+const pc = (v) => (v == null ? '—' : sf.pct(v));
+const lateCls = (v) => (v == null ? '' : v >= 0.2 ? 'bad' : v <= 0.05 ? 'ok' : '');
+
+// ---------- visão geral ----------
+dash.draw('ch_vsem', (el) => {
+  const d = dash.data('vendas_semana_f'); if (!selReady(d)) { selFail(el, d); return; }
+  selVBars(el, d.data, {x: (r) => r.semana, y: (r) => +r.pedidos, xl: (r) => sf.dm(r.semana), label: (r) => sf.numS(+r.pedidos), labelMin: 40,
+    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${sf.int(r.pedidos)} pedidos · ${sf.brlS(r.valor)}`,
+    aria: 'Pedidos por semana: ' + d.data.map((r) => `${sf.dm(r.semana)} ${r.pedidos}`).join(', ')});
+});
+dash.draw('ch_otdsem', (el) => {
+  const d = dash.data('otd_semana_f'); if (!selReady(d)) { selFail(el, d); return; }
+  const rows = d.data.map((r) => { const a = +r.atrasados, n = a + +r.no_prazo; return {s: r.semana, a, n, v: n ? a / n : 0}; });
+  selVBars(el, rows, {x: (r) => r.s, y: (r) => r.v, xl: (r) => sf.dm(r.s), label: (r) => sf.pct0(r.v), labelMin: 26,
+    color: (r) => (r.v >= 0.2 ? SC.red : SC.c),
+    tip: (r) => `Semana de ${sf.dm(r.s)}: ${sf.pct(r.v)} com atraso (${sf.int(r.a)} de ${sf.int(r.n)})`,
+    aria: '% de pedidos com atraso por semana: ' + rows.map((r) => `${sf.dm(r.s)} ${sf.pct0(r.v)}`).join(', ')});
+});
+dash.draw('ch_causa', (el) => {
+  const d = dash.data('faixa_despacho'); if (!selReady(d)) { selFail(el, d); return; }
+  selHBars(el, d.data, {label: (r) => r.faixa, v: (r) => r.pct_atraso || 0, fmt: sf.pct, note: (r) => sf.int(r.pedidos) + ' pedidos',
+    color: (r) => (r.faixa === 'Mais de 120h' ? SC.red : SC.p),
+    aria: '% de atraso por tempo até o despacho: ' + d.data.map((r) => `${r.faixa} ${sf.pct(r.pct_atraso)}`).join(', ')});
+});
+
+// ---------- vendas ----------
+dash.draw('ch_vmes', (el) => {
+  const d = dash.data('vendas_mensal'); if (!selReady(d)) { selFail(el, d); return; }
+  selVBars(el, d.data, {x: (r) => r.mes, y: (r) => r.valor, xl: (r) => sf.mes(r.mes), label: (r) => sf.brlS(r.valor), labelMin: 60,
+    tip: (r) => `${sf.mes(r.mes)}: ${sf.brl(r.valor)} em ${sf.int(r.pedidos)} pedidos`,
+    aria: 'Valor dos pedidos por mês: ' + d.data.map((r) => `${sf.mes(r.mes)} ${sf.brlS(r.valor)}`).join(', ')});
+});
+dash.draw('tb_vmes', (el) => selTable(el, dash.data('vendas_mensal'), [['mes', sf.mes], ['pedidos', (v) => sf.int(v)], ['valor', (v) => sf.brl(v)], ['ticket', (v) => (v == null ? '—' : sf.brl2(v))], ['brindes', (v) => sf.brl(v)], ['cancelados', (v) => sf.int(v)]]));
+dash.draw('tb_status', (el) => selTable(el, dash.data('status_atual'), [['status'], ['pedidos', (v) => sf.int(v)], ['valor', (v) => sf.brl(v)], ['pct', pc]]));
+dash.draw('ch_ufval', (el) => {
+  const d = dash.data('uf_top'); if (!selReady(d)) { selFail(el, d); return; }
+  const rows = d.data.slice().sort((a, b) => b.gmv - a.gmv);
+  selHBars(el, rows, {label: (r) => r.uf, v: (r) => r.gmv, fmt: sf.brlS, note: (r) => sf.int(r.pedidos) + ' pedidos', color: () => SC.c,
+    aria: 'Valor por estado: ' + rows.map((r) => `${r.uf} ${sf.brlS(r.gmv)}`).join(', ')});
+});
+
+// ---------- operação ----------
+dash.draw('ch_desp', (el) => {
+  const d = dash.data('despacho_semana'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren();
+  const keys = ['ate_48h', 'de_48_a_120h', 'mais_120h'], nm = {ate_48h: 'Até 48h', de_48_a_120h: '48 a 120h', mais_120h: 'Mais de 120h'}, col = [SC.p, SC.pl, SC.red];
+  const rows = d.data.map((r) => ({...r, t: keys.reduce((s, k) => s + +r[k], 0)}));
+  const W = el.clientWidth || 340, H = 240, mg = {t: 8, r: 4, b: 26, l: 38};
+  const x = d3.scaleBand(rows.map((r) => r.semana), [mg.l, W - mg.r]).padding(0.2), y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Pedidos despachados em até 48h por semana: ' + rows.map((r) => `${sf.dm(r.semana)} ${sf.pct0(r.t ? r.ate_48h / r.t : 0)}`).join(', '));
+  svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(sf.pct0).tickSize(-(W - mg.l - mg.r)))
+    .call((g) => { g.select('.domain').remove(); g.selectAll('line').attr('stroke', SC.grid); });
+  const tip = selTip(el);
+  rows.forEach((r) => { let acc = 0; keys.forEach((k, i) => { const v = r.t ? +r[k] / r.t : 0;
+    svg.append('rect').attr('x', x(r.semana)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).attr('fill', col[i])
+      .on('pointermove', (ev) => tip.show(ev, `Semana de ${sf.dm(r.semana)} · ${nm[k]}: ${sf.pct(v)} (${sf.int(r[k])} pedidos)`)).on('pointerleave', () => tip.hide());
+    acc += v; }); });
+  const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - mg.l) / 52)));
+  svg.selectAll('text.ax').data(rows).join('text').attr('class', 'ax').attr('text-anchor', 'middle').attr('x', (r) => x(r.semana) + x.bandwidth() / 2).attr('y', H - 8).text((r, i) => (i % every === 0 ? sf.dm(r.semana) : ''));
+});
+dash.draw('ch_horas', (el) => {
+  const d = dash.data('despacho_semana'); if (!selReady(d)) { selFail(el, d); return; }
+  selVBars(el, d.data, {x: (r) => r.semana, y: (r) => +r.horas_media || 0, xl: (r) => sf.dm(r.semana), label: (r) => d3.format('.0f')(r.horas_media) + 'h', labelMin: 30,
+    color: (r) => (r.horas_media > 72 ? SC.red : SC.c),
+    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${d3.format(',.1f')(r.horas_media)} horas em média`,
+    aria: 'Horas médias até o despacho por semana: ' + d.data.map((r) => `${sf.dm(r.semana)} ${Math.round(r.horas_media)}h`).join(', ')});
+});
+dash.draw('tb_faixas', (el) => selTable(el, dash.data('faixa_despacho5'), [['faixa'], ['pedidos', (v) => sf.int(v)], ['pct_pedidos', pc], ['pct_atraso', pc, (r) => lateCls(r.pct_atraso)]]));
+
+// ---------- entregas ----------
+dash.draw('ch_transp', (el) => {
+  const d = dash.data('transp_total'); if (!selReady(d)) { selFail(el, d); return; }
+  selHBars(el, d.data, {label: (r) => r.transportadora, v: (r) => r.pct_atraso || 0, fmt: sf.pct, note: (r) => sf.int(r.pedidos) + ' pedidos',
+    color: (r) => (r.pct_atraso >= 0.2 ? SC.red : SC.p),
+    aria: '% de atraso por transportadora: ' + d.data.map((r) => `${r.transportadora} ${sf.pct(r.pct_atraso)}`).join(', ')});
+});
+dash.draw('ch_dias', (el) => {
+  const d = dash.data('dias_total'); if (!selReady(d)) { selFail(el, d); return; }
+  const tot = d3.sum(d.data, (r) => r.pedidos);
+  selHBars(el, d.data, {label: (r) => r.dias_de_atraso, v: (r) => r.pedidos, fmt: sf.int, note: (r) => sf.pct0(tot ? r.pedidos / tot : 0), color: () => SC.c,
+    aria: 'Pedidos atrasados por dias de atraso: ' + d.data.map((r) => `${r.dias_de_atraso} ${r.pedidos}`).join(', ')});
+});
+dash.draw('tb_transp', (el) => selTable(el, dash.data('transp_pct'), [['transportadora'], ['set', pc, (r) => lateCls(r.set)], ['out', pc, (r) => lateCls(r.out)], ['nov', pc, (r) => lateCls(r.nov)], ['dez', pc, (r) => lateCls(r.dez)], ['pedidos', (v) => sf.int(v)]]));
+dash.draw('tb_uf', (el) => selTable(el, dash.data('uf_top'), [['uf'], ['pedidos', (v) => sf.int(v)], ['atrasados', (v) => sf.int(v)], ['pct_atraso', pc, (r) => lateCls(r.pct_atraso)]]));
+dash.draw('tb_otdmes', (el) => selTable(el, dash.data('otd_mes_f'), [['mes', sf.mes], ['pedidos', (v) => sf.int(+v)], ['no_prazo', (v) => sf.int(+v)], ['atrasados', (v) => sf.int(+v)], ['otd', pc, (r) => (r.otd != null && r.otd < 0.8 ? 'bad' : '')]]));
+
+dash.draw('tb_fora', (el) => {
+  const d = dash.data('fora_f');
+  selTable(el, selReady(d) ? {status: 'ok', data: d.data.slice().sort((a, b) => (a.mes < b.mes ? -1 : a.mes > b.mes ? 1 : b.pedidos - a.pedidos))} : d,
+    [['mes', sf.mes], ['tipo'], ['pedidos', (v) => sf.int(v)], ['atrasados', (v) => sf.int(v)]]);
+});
+// ---------- estoque ----------
+dash.draw('ch_est', (el) => {
+  const d = dash.data('estoque_diario_f'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren();
+  const pd = d3.utcParse('%Y-%m-%d');
+  const rows = d.data.map((r) => ({t: pd(r.data), p: +r.pecas, dsp: +r.disponivel || 0, e: +r.empenho || 0, o: +r.outros || 0, s: +r.skus})).filter((r) => r.t).sort((a, b) => a.t - b.t);
+  const W = el.clientWidth || 340, H = 260, mg = {t: 10, r: 8, b: 24, l: 52};
+  const x = d3.scaleUtc(d3.extent(rows, (r) => r.t), [mg.l, W - mg.r]);
+  const y = d3.scaleLinear([0, (d3.max(rows, (r) => Math.max(r.dsp, r.e, r.o)) || 1) * 1.05], [H - mg.b, mg.t]).nice();
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Peças de produto disponíveis, empenhadas e em outros endereços por dia');
+  svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(sf.numS).tickSize(-(W - mg.l - mg.r)))
+    .call((g) => { g.select('.domain').remove(); g.selectAll('line').attr('stroke', SC.grid); });
+  svg.append('g').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 100))).tickFormat(d3.utcFormat('%d/%m')))
+    .call((g) => { g.select('.domain').attr('stroke', SC.grid); g.selectAll('line').attr('stroke', SC.grid); });
+  const ln = (k) => d3.line().x((r) => x(r.t)).y((r) => y(r[k]));
+  svg.append('path').datum(rows).attr('d', ln('o')).attr('fill', 'none').attr('stroke', SC.pl).attr('stroke-width', 2);
+  svg.append('path').datum(rows).attr('d', ln('dsp')).attr('fill', 'none').attr('stroke', SC.p).attr('stroke-width', 2.5);
+  svg.append('path').datum(rows).attr('d', ln('e')).attr('fill', 'none').attr('stroke', SC.c).attr('stroke-width', 2);
+  const tip = selTip(el), bis = d3.bisector((r) => r.t).center;
+  const dot = svg.append('circle').attr('r', 4).attr('fill', SC.p).attr('opacity', 0);
+  svg.append('rect').attr('x', mg.l).attr('y', mg.t).attr('width', W - mg.l - mg.r).attr('height', H - mg.t - mg.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => { const [mx] = d3.pointer(ev); const r = rows[bis(rows, x.invert(mx))]; if (!r) return;
+      dot.attr('cx', x(r.t)).attr('cy', y(r.dsp)).attr('opacity', 1);
+      tip.show(ev, `${d3.utcFormat('%d/%m/%Y')(r.t)}: ${sf.int(r.dsp)} disponíveis · ${sf.int(r.e)} empenhadas · ${sf.int(r.o)} em outros endereços · total ${sf.int(r.p)} · ${r.s} SKUs`); })
+    .on('pointerleave', () => { tip.hide(); dot.attr('opacity', 0); });
+});
+dash.draw('ch_final', (el) => {
+  const d = dash.data('estoque_final'); if (!selReady(d)) { selFail(el, d); return; }
+  const tot = d3.sum(d.data, (r) => r.pecas);
+  selHBars(el, d.data, {label: (r) => r.finalidade, v: (r) => r.pecas, fmt: sf.int, note: (r) => sf.pct(tot ? r.pecas / tot : 0),
+    color: (r) => (/^Normal/.test(r.finalidade) ? SC.p : /^(Falta|Avaria|Vencido|Quarentena)/.test(r.finalidade) ? SC.red : SC.pl),
+    aria: 'Estoque atual por finalidade: ' + d.data.map((r) => `${r.finalidade} ${r.pecas}`).join(', ')});
+});
+dash.draw('ch_valid', (el) => {
+  const d = dash.data('estoque_validade'); if (!selReady(d)) { selFail(el, d); return; }
+  const tot = d3.sum(d.data, (r) => r.pecas);
+  selHBars(el, d.data, {label: (r) => r.validade, v: (r) => r.pecas, fmt: sf.int, note: (r) => sf.pct(tot ? r.pecas / tot : 0),
+    color: (r) => (r.validade === 'Até 90 dias' ? SC.red : SC.c),
+    aria: 'Estoque atual por validade: ' + d.data.map((r) => `${r.validade} ${r.pecas}`).join(', ')});
+});
+
+// ---------- chamados ClickUp ----------
+dash.calc('cu_kpi', {
+  title: 'Indicadores de chamados',
+  description: 'Chamados = cards da lista; resolução = mediana de dias entre criação e finalização dos cards finalizados; aguardando = média de dias em "aguardando cliente" entre os cards que passaram por esse status.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => {
+    const fin = clickup.filter((r) => r.status === 'finalizado' && r.horas_resolucao != null);
+    const ag = clickup.filter((r) => +r.horas_aguardando_cliente > 0);
+    return [{chamados: clickup.length, em_aberto: clickup.filter((r) => r.status !== 'finalizado').length,
+      mediana_resolucao_dias: fin.length ? Math.round(d3.median(fin, (r) => +r.horas_resolucao) / 2.4) / 10 : null,
+      media_aguardando_dias: ag.length ? Math.round(d3.mean(ag, (r) => +r.horas_aguardando_cliente) / 2.4) / 10 : null,
+      aguardando_agora: clickup.filter((r) => r.status === 'aguardando cliente').length}];
+  })(clickup); }
+});
+dash.calc('cu_area', {
+  title: 'Chamados por área',
+  description: 'Por "Equipe Responsável": mediana de dias de resolução (finalizados), média de dias aguardando cliente (cards que passaram pelo status) e % das horas somadas em aguardando cliente sobre as horas em todos os status abertos.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => Array.from(d3.group(clickup, (r) => r.area), ([area, g]) => {
+    const fin = g.filter((r) => r.status === 'finalizado' && r.horas_resolucao != null), ag = g.filter((r) => +r.horas_aguardando_cliente > 0);
+    const hAg = d3.sum(g, (r) => +r.horas_aguardando_cliente), hTot = d3.sum(g, (r) => +r.horas_aguardando_cliente + +r.horas_pendente + +r.horas_em_andamento + +r.horas_ag_externo + +r.horas_bloqueado);
+    return {area, chamados: g.length, finalizados: fin.length, em_aberto: g.filter((r) => r.status !== 'finalizado').length,
+      mediana_resolucao_dias: fin.length ? Math.round(d3.median(fin, (r) => +r.horas_resolucao) / 2.4) / 10 : null,
+      media_aguardando_dias: ag.length ? Math.round(d3.mean(ag, (r) => +r.horas_aguardando_cliente) / 2.4) / 10 : null,
+      pct_tempo_aguardando: hTot ? hAg / hTot : null};
+  }).sort((a, b) => b.chamados - a.chamados))(clickup); }
+});
+dash.calc('cu_status_tempo', {
+  title: 'Dias somados por status',
+  description: 'Soma das horas de todos os cards em cada status, convertida em dias.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => [['Aguardando cliente (SAC Essential)', 'horas_aguardando_cliente'], ['Pendente (Selia)', 'horas_pendente'], ['Em andamento (Selia)', 'horas_em_andamento'], ['Ag. externo (terceiros)', 'horas_ag_externo'], ['Bloqueado', 'horas_bloqueado']]
+    .map(([status, c]) => ({status, dias: Math.round(d3.sum(clickup, (r) => +r[c] || 0) / 24)})).sort((a, b) => b.dias - a.dias))(clickup); }
+});
+dash.calc('cu_semana', {
+  title: 'Chamados abertos por semana',
+  description: 'Cards contados pela segunda-feira da semana de criação.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => Array.from(d3.rollup(clickup.filter((r) => r.criado_em), (g) => g.length, (r) => d3.utcFormat('%Y-%m-%d')(d3.utcMonday.floor(new Date(r.criado_em)))),
+    ([semana, chamados]) => ({semana, chamados})).sort((a, b) => (a.semana < b.semana ? -1 : 1)))(clickup); }
+});
+dash.calc('cu_categoria', {
+  title: 'Chamados por categoria SAC',
+  description: '10 categorias mais frequentes, com mediana de dias de resolução e média de dias aguardando cliente.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => Array.from(d3.group(clickup.filter((r) => r.categoria_sac !== 'Sem categoria'), (r) => r.categoria_sac), ([categoria_sac, g]) => {
+    const fin = g.filter((r) => r.status === 'finalizado' && r.horas_resolucao != null), ag = g.filter((r) => +r.horas_aguardando_cliente > 0);
+    return {categoria_sac, chamados: g.length,
+      mediana_resolucao_dias: fin.length ? Math.round(d3.median(fin, (r) => +r.horas_resolucao) / 2.4) / 10 : null,
+      media_aguardando_dias: ag.length ? Math.round(d3.mean(ag, (r) => +r.horas_aguardando_cliente) / 2.4) / 10 : null};
+  }).sort((a, b) => b.chamados - a.chamados).slice(0, 10))(clickup); }
+});
+dash.calc('cu_fila', {
+  title: 'Fila em aberto',
+  description: 'Cards não finalizados por status atual; idade = dias desde a criação até o momento do cálculo.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => {
+    const agora = Date.now();
+    return Array.from(d3.group(clickup.filter((r) => r.status !== 'finalizado' && r.criado_em), (r) => r.status), ([status, g]) => {
+      const idade = g.map((r) => (agora - Date.parse(r.criado_em)) / 864e5);
+      return {status, chamados: g.length, idade_media_dias: Math.round(d3.mean(idade) * 10) / 10, mais_de_7_dias: idade.filter((x) => x > 7).length};
+    }).sort((a, b) => b.chamados - a.chamados);
+  })(clickup); }
+});
+function cuK(field, fmt) {
+  return (el) => { const k = dash.data('cu_kpi'); if (k.status === 'loading') return; el.classList.remove('dash-skeleton');
+    const r = k.status === 'ok' && k.data && k.data[0]; el.textContent = r && r[field] != null ? fmt(r[field]) : '—'; };
+}
+const dias = (v) => (v == null ? '—' : d3.format(',.1f')(v) + (Math.abs(v) === 1 ? ' dia' : ' dias'));
+dash.draw('cu_total', cuK('chamados', (v) => sf.int(v)));
+dash.draw('cu_abertos', cuK('em_aberto', (v) => sf.int(v)));
+dash.draw('cu_resol', cuK('mediana_resolucao_dias', dias));
+dash.draw('cu_ag', cuK('media_aguardando_dias', dias));
+dash.draw('cu_agora', cuK('aguardando_agora', (v) => sf.int(v)));
+const d1 = (v) => (v == null ? '—' : d3.format(',.1f')(v));
+dash.draw('tb_cu_area', (el) => selTable(el, dash.data('cu_area'), [['area'], ['chamados', (v) => sf.int(v)], ['finalizados', (v) => sf.int(v)], ['em_aberto', (v) => sf.int(v)], ['mediana_resolucao_dias', d1], ['media_aguardando_dias', d1], ['pct_tempo_aguardando', pc]]));
+dash.draw('tb_cu_cat', (el) => selTable(el, dash.data('cu_categoria'), [['categoria_sac'], ['chamados', (v) => sf.int(v)], ['mediana_resolucao_dias', d1], ['media_aguardando_dias', d1]]));
+dash.draw('tb_cu_fila', (el) => selTable(el, dash.data('cu_fila'), [['status'], ['chamados', (v) => sf.int(v)], ['idade_media_dias', d1], ['mais_de_7_dias', (v) => sf.int(v), (r) => (r.mais_de_7_dias > 0 ? 'bad' : '')]]));
+dash.draw('ch_cu_status', (el) => {
+  const d = dash.data('cu_status_tempo'); if (!selReady(d)) { selFail(el, d); return; }
+  const tot = d3.sum(d.data, (r) => r.dias);
+  selHBars(el, d.data, {label: (r) => r.status, v: (r) => r.dias, fmt: (v) => sf.int(v) + ' dias', note: (r) => sf.pct0(tot ? r.dias / tot : 0),
+    color: (r) => (/SAC Essential/.test(r.status) ? SC.c : /Selia/.test(r.status) ? SC.p : SC.pl),
+    aria: 'Dias somados por status: ' + d.data.map((r) => `${r.status} ${r.dias}`).join(', ')});
+});
+dash.draw('ch_cu_semana', (el) => {
+  const d = dash.data('cu_semana'); if (!selReady(d)) { selFail(el, d); return; }
+  selVBars(el, d.data, {x: (r) => r.semana, y: (r) => r.chamados, xl: (r) => sf.dm(r.semana), label: (r) => sf.int(r.chamados), labelMin: 26,
+    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${sf.int(r.chamados)} chamados`,
+    aria: 'Chamados abertos por semana: ' + d.data.map((r) => `${sf.dm(r.semana)} ${r.chamados}`).join(', ')});
+});
+
+dash.calc('cu_mes', {
+  title: 'Chamados por pedidos integrados, por mês',
+  description: 'Chamados pelo mês de criação do card; pedidos integrados = todos os pedidos do mês na visão de pedidos (inclui cancelados); por mil = chamados ÷ pedidos × 1.000.',
+  inputs: ['clickup', 'vendas_mes'],
+  fn: (clickup, vendas_mes) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); vendas_mes = vendas_mes.filter((r) => !m || String(r.mes).slice(0, 7) === m); return ((clickup, vendas_mes) => {
+    const ped = d3.rollup(vendas_mes, (g) => d3.sum(g, (r) => +r.pedidos), (r) => r.mes);
+    const ch = d3.group(clickup.filter((r) => r.criado_em), (r) => String(r.criado_em).slice(0, 7));
+    const meses = Array.from(new Set([...ped.keys(), ...ch.keys()])).filter((m) => m >= '2026-09').sort();
+    return meses.map((mes) => { const g = ch.get(mes) || [], p = ped.get(mes) || 0;
+      return {mes, pedidos_integrados: p, chamados: g.length, por_mil: p ? Math.round(g.length / p * 10000) / 10 : null,
+        atraso: g.filter((r) => r.categoria_sac === 'Atraso').length, erros_expedicao: g.filter((r) => r.categoria_sac === 'Erros de expedição - validar').length}; });
+  })(clickup, vendas_mes); }
+});
+dash.draw('tb_cu_mes', (el) => selTable(el, dash.data('cu_mes'), [['mes', sf.mes], ['pedidos_integrados', (v) => sf.int(v)], ['chamados', (v) => sf.int(v)], ['por_mil', (v) => (v == null ? '—' : d3.format(',.1f')(v))], ['atraso', (v) => sf.int(v)], ['erros_expedicao', (v) => sf.int(v)]]));
+dash.draw('ch_cu_mes', (el) => {
+  const d = dash.data('cu_mes'); if (!selReady(d)) { selFail(el, d); return; }
+  selVBars(el, d.data, {x: (r) => r.mes, y: (r) => r.por_mil || 0, xl: (r) => sf.mes(r.mes), label: (r) => (r.por_mil == null ? '—' : d3.format(',.1f')(r.por_mil)), labelMin: 30,
+    tip: (r) => `${sf.mes(r.mes)}: ${sf.int(r.chamados)} chamados para ${sf.int(r.pedidos_integrados)} pedidos`,
+    aria: 'Chamados por mil pedidos integrados: ' + d.data.map((r) => `${sf.mes(r.mes)} ${r.por_mil}`).join(', ')});
+});
+// ---------- reclame aqui ----------
+const raV = (id, fmt) => (el) => {
+  const d = dash.data('ra'); if (d.status === 'loading') return; el.classList.remove('dash-skeleton');
+  const r = selReady(d) ? d.data.find((x) => x.id === id) : null; el.textContent = r && r.valor != null && r.valor !== '' ? fmt(+r.valor) : '—';
+};
+dash.draw('ra_nota', raV('nota', (v) => d3.format(',.1f')(v)));
+dash.draw('ra_recl', raV('reclamacoes', (v) => sf.int(v)));
+dash.draw('ra_resp', raV('respondidas', (v) => sf.pct0(v)));
+dash.draw('ra_sol', raV('resolvidas', (v) => sf.pct(v)));
+dash.draw('ra_volt', raV('voltariam', (v) => sf.pct0(v)));
+dash.draw('ra_nc', raV('nota_consumidor', (v) => d3.format(',.2f')(v)));
+dash.draw('ra_tempo', raV('tempo_resposta_h', (v) => { const d = Math.floor(v / 24), h = Math.round(v - d * 24); return (d ? d + (d === 1 ? ' dia' : ' dias') : '') + (h ? (d ? ' e ' : '') + h + 'h' : ''); }));
+dash.draw('tb_ra_hist', (el) => selTable(el, dash.data('ra_historico'), [['mes', sf.mes], ['classificacao']]));
+dash.draw('ch_ra_princ', (el) => {
+  const d = dash.data('ra_principais'); if (!selReady(d)) { selFail(el, d); return; }
+  selHBars(el, d.data, {label: (r) => `${r.tipo}: ${r.item}`, v: (r) => +r.pct, fmt: sf.pct, color: (r) => (r.tipo === 'Problema' ? SC.red : SC.p),
+    aria: 'Principais motivos no Reclame Aqui: ' + d.data.map((r) => `${r.tipo} ${r.item} ${sf.pct(+r.pct)}`).join(', ')});
+});
+dash.calc('cu_ra', {
+  title: 'Cards de Reclame Aqui no ClickUp',
+  description: 'Cards com Categoria SAC "Reclame Aqui / Procon / Mídias Sociais" por mês de criação, com mediana de dias de resolução e média de dias aguardando cliente.',
+  inputs: ['clickup'],
+  fn: (clickup) => { const m = dash.params().mes || ''; clickup = clickup.filter((r) => !m || String(r.criado_em).slice(0, 7) === m); return ((clickup) => Array.from(d3.group(clickup.filter((r) => r.categoria_sac === 'Reclame Aqui / Procon / Mídias Sociais' && r.criado_em), (r) => String(r.criado_em).slice(0, 7)), ([mes, g]) => {
+    const fin = g.filter((r) => r.status === 'finalizado' && r.horas_resolucao != null), ag = g.filter((r) => +r.horas_aguardando_cliente > 0);
+    return {mes, chamados: g.length, em_aberto: g.filter((r) => r.status !== 'finalizado').length,
+      mediana_resolucao_dias: fin.length ? Math.round(d3.median(fin, (r) => +r.horas_resolucao) / 2.4) / 10 : null,
+      media_aguardando_dias: ag.length ? Math.round(d3.mean(ag, (r) => +r.horas_aguardando_cliente) / 2.4) / 10 : null};
+  }).sort((a, b) => (a.mes < b.mes ? -1 : 1)))(clickup); }
+});
+dash.draw('tb_cu_ra', (el) => selTable(el, dash.data('cu_ra'), [['mes', sf.mes], ['chamados', (v) => sf.int(v)], ['em_aberto', (v) => sf.int(v)], ['mediana_resolucao_dias', d1], ['media_aguardando_dias', d1]]));
+
+// ---------- abas ----------
+(() => {
+  const tabs = Array.from(document.querySelectorAll('.sel-nav [data-tab]'));
+  const panels = Array.from(document.querySelectorAll('.sel-tab'));
+  const show = (id) => {
+    if (!panels.some((p) => p.id === id)) id = 'visao-geral';
+    panels.forEach((p) => { p.hidden = p.id !== id; });
+    const topo = id === 'visao-geral' || id === 'vendas';
+    document.querySelectorAll('#topo, #kpis').forEach((el) => { el.hidden = !topo; });
+    tabs.forEach((t) => { t.setAttribute('aria-selected', String(t.dataset.tab === id)); t.tabIndex = t.dataset.tab === id ? 0 : -1; });
+    dash.setLink(id);
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.tab)));
+  const h = (location.hash || '').slice(1);
+  if (h && panels.some((p) => p.id === h)) show(h);
+  let before = null;
+  window.addEventListener('beforeprint', () => { if (before) return; before = panels.find((p) => !p.hidden)?.id || 'visao-geral'; panels.forEach((p) => { p.hidden = false; }); document.querySelectorAll('#topo, #kpis').forEach((el) => { el.hidden = false; }); });
+  window.addEventListener('afterprint', () => { if (before) { show(before); before = null; } });
+})();
+</script>

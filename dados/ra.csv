@@ -1,0 +1,10 @@
+id,indicador,valor,unidade
+nota,Nota geral,9.3,de 10
+reclamacoes,Reclamações recebidas,188,reclamações
+respondidas,Respondidas,1.0,pct
+aguardando,Aguardando resposta,0,reclamações
+resolvidas,Índice de solução,0.955,pct
+voltariam,Voltariam a fazer negócio,0.91,pct
+avaliadas,Reclamações avaliadas,133,reclamações
+nota_consumidor,Nota média do consumidor,8.78,de 10
+tempo_resposta_h,Tempo médio de resposta,87,horas
