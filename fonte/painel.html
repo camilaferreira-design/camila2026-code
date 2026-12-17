@@ -503,9 +503,9 @@
         <div class="sel-kpi cy" id="cup-kpi-mil" data-embeddable><div class="l">Chamados a cada mil pedidos</div><div class="v dash-skeleton" data-draw="cup_k_mil" data-source="cu_ped_kpi" data-field="por_mil"></div><div class="d">No período escolhido, pela data do pedido</div></div>
       </div>
       <div class="sel-card" id="cup-card-semana" data-embeddable>
-        <h3>Chamados por semana do pedido</h3>
-        <p class="cap">Barras = chamados de pedidos feitos na semana (segunda a domingo). Passe o mouse para ver pedidos da semana e chamados a cada mil pedidos.</p>
-        <div class="sel-chart" data-draw="ch_cup_sem" data-source="cu_ped_semana" style="min-height:240px"></div>
+        <h3>Chamados por dia do pedido</h3>
+        <p class="cap">Barras = chamados de pedidos feitos em cada dia. O dia com mais chamados fica em vermelho. Passe o mouse para ver os pedidos do dia e os chamados a cada mil pedidos. O dia vem da faixa de mil números do pedido, com precisão de cerca de um dia.</p>
+        <div class="sel-chart" data-draw="ch_cup_sem" data-source="cu_ped_dia" style="min-height:260px"></div>
       </div>
       <div class="sel-grid">
         <div class="sel-card" id="cup-card-dias" data-embeddable>
@@ -1085,6 +1085,18 @@ dash.calc('cu_ped_semana', {
       .map((s) => { const p = ped.get(s) || 0, c = ch.get(s) || 0; return {semana: s, pedidos: p, chamados: c, por_mil: p ? c / p * 1000 : null}; });
   }
 });
+dash.calc('cu_ped_dia', {
+  title: 'Chamados por dia do pedido',
+  description: 'Por dia do pedido: chamados, pedidos do dia (ped_blocos) e chamados a cada mil pedidos; dias sem chamado entram com zero.',
+  inputs: ['cu_ped', 'ped_blocos'],
+  fn: (cu_ped, ped_blocos) => {
+    const m = dash.params().mes || '';
+    const ped = d3.rollup(ped_blocos, (g) => d3.sum(g, (r) => r.pedidos), (r) => r.dia);
+    const ch = d3.rollup(cu_ped, (g) => g.length, (r) => r.dia_pedido);
+    return Array.from(new Set([...ped.keys(), ...ch.keys()])).filter((d) => !m || d.slice(0, 7) === m).sort()
+      .map((d) => { const p = ped.get(d) || 0, c = ch.get(d) || 0; return {dia: d, pedidos: p, chamados: c, por_mil: p ? c / p * 1000 : null}; });
+  }
+});
 dash.calc('cu_ped_dias', {
   title: 'Dias de pedido com mais chamados',
   description: 'Os 10 dias de pedido com mais chamados, com pedidos do dia, chamados a cada mil pedidos e as duas Categorias SAC mais comuns.',
@@ -1124,11 +1136,12 @@ cupK('cup_k_sem', (r) => (r.pior_semana ? sf.dm(r.pior_semana) : '—'));
 cupK('cup_k_sem_n', (r) => (r.pior_semana_chamados == null ? '—' : sf.int(r.pior_semana_chamados)));
 cupK('cup_k_sem_m', (r) => f1(r.pior_semana_por_mil));
 cupK('cup_k_mil', (r) => f1(r.por_mil));
-dash.draw('ch_cup_sem', (el) => { const d = dash.data('cu_ped_semana'); if (!selReady(d)) { selFail(el, d); return; }
+dash.draw('ch_cup_sem', (el) => { const d = dash.data('cu_ped_dia'); if (!selReady(d)) { selFail(el, d); return; }
   const mx = d3.max(d.data, (r) => r.chamados) || 0;
-  selVBars(el, d.data, {x: (r) => r.semana, y: (r) => r.chamados, h: 240, label: (r) => sf.int(r.chamados), xl: (r) => sf.dm(r.semana),
-    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${sf.int(r.chamados)} chamados · ${sf.int(r.pedidos)} pedidos · ${f1(r.por_mil)} por mil`,
-    color: (r) => (r.chamados === mx ? SC.red : SC.p), aria: 'Chamados por semana do pedido'}); });
+  const dow = (s) => ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][new Date(s + 'T12:00:00Z').getUTCDay()];
+  selVBars(el, d.data, {x: (r) => r.dia, y: (r) => r.chamados, h: 260, label: (r) => (r.chamados ? sf.int(r.chamados) : ''), labelMin: 22, xl: (r) => sf.dm(r.dia),
+    tip: (r) => `${dow(r.dia)} ${sf.dm(r.dia)}: ${sf.int(r.chamados)} chamados · ${sf.int(r.pedidos)} pedidos · ${f1(r.por_mil)} por mil`,
+    color: (r) => (r.chamados === mx && mx > 0 ? SC.red : SC.p), aria: 'Chamados por dia do pedido'}); });
 dash.draw('tb_cup_dias', (el) => selTable(el, dash.data('cu_ped_dias'), [['dia', (v) => sf.dm(v) + '/' + String(v).slice(2, 4)], ['pedidos', (v) => sf.int(v)], ['chamados', (v) => sf.int(v)], ['por_mil', f1], ['principais', null, 'txt']]));
 const cupMeses = (d) => (selReady(d) && d.data.length ? Object.keys(d.data[0]).filter((k) => k.startsWith('m_')).sort() : []);
 dash.draw('th_cup_cat', (el) => { const d = dash.data('cu_ped_cat'); el.replaceChildren(); const tr = el.insertRow();
