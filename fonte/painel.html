@@ -56,6 +56,12 @@
 .sel-notes ul{margin:8px 0;padding-left:1.2em}
 .sel-bar{height:6px;background:linear-gradient(90deg,#8866FF 0%,#6F86F9 50%,#3FC4EE 100%);margin:8px -32px 0}
 .sel-msg{font-size:13px;color:var(--mu)}
+.sel-dest{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:6px}
+.sel-dest .it{border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:8px;padding:14px 16px;background:#fff}
+.sel-dest .it:nth-child(even){border-left-color:var(--p)}
+.sel-dest .n{font-size:26px;font-weight:700;color:var(--ink);line-height:1.1}
+.sel-dest .t{font-size:13px;font-weight:700;color:var(--ink);margin-top:6px}
+.sel-dest .d{font-size:13px;color:var(--mu);margin-top:4px;line-height:1.45}
 .sel-link{color:var(--p);font-weight:600}
 .sel-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 14px}
 .sel-filter label{font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--mu);font-weight:600}
@@ -123,6 +129,11 @@
     <!-- VISÃO GERAL -->
     <section class="sel-tab" id="visao-geral" role="tabpanel">
       <h2>Visão geral</h2>
+      <div class="sel-card" id="card-destaques" data-embeddable>
+        <h3>O que está funcionando bem</h3>
+        <p class="cap">Pontos positivos da operação desde o go-live, calculados com os mesmos dados do painel. Não mudam com o filtro de mês.</p>
+        <div class="sel-dest" data-draw="destaques" data-source="destaques"></div>
+      </div>
       <div class="sel-card" id="card-vendas-semana" data-embeddable>
         <h3>Pedidos por semana</h3>
         <p class="cap">Sem cancelados. Os picos são a Semana do Médico (semana de 12/10) e a Black Friday (semanas de 16/11 e 23/11).</p>
@@ -1149,6 +1160,61 @@ dash.draw('th_cup_cat', (el) => { const d = dash.data('cu_ped_cat'); el.replaceC
   th('Categoria SAC', 'categoria'); cupMeses(d).forEach((k) => th(sf.mes(k.slice(2)), k)); th('Total', 'total'); });
 dash.draw('tb_cup_cat', (el) => { const d = dash.data('cu_ped_cat'); const ms = cupMeses(d);
   selTable(el, d, [['categoria', null, 'txt'], ...ms.map((k) => [k, (v) => (v ? sf.int(v) : '—')]), ['total', (v) => sf.int(v)]]); });
+
+
+// ---------- destaques positivos ----------
+dash.calc('destaques', {
+  title: 'Destaques positivos',
+  description: 'Pontos positivos calculados dos dados: semana de maior volume e seu % de atraso comparado ao pior pico anterior; % no prazo dos pedidos despachados em até 24h; taxa de cancelamento; fila de separação (empenho) atual vs. pico; crescimento de pedidos; reputação no Reclame Aqui.',
+  inputs: ['vendas_semana', 'otd_semana', 'despacho', 'vendas_mes', 'estoque_diario', 'ra', 'ra_historico'],
+  fn: (vendas_semana, otd_semana, despacho, vendas_mes, estoque_diario, ra, ra_historico) => {
+    const out = [];
+    const fdm = (s) => String(s).slice(8, 10) + '/' + String(s).slice(5, 7);
+    const mil = (v) => (v >= 1000 ? d3.format(',.1f')(v / 1000) + ' mil' : d3.format(',.0f')(v));
+    const p1 = d3.format('.1%'), p0 = d3.format('.0%');
+    const MES = {'01': 'Jan', '02': 'Fev', '03': 'Mar', '04': 'Abr', '05': 'Mai', '06': 'Jun', '07': 'Jul', '08': 'Ago', '09': 'Set', '10': 'Out', '11': 'Nov', '12': 'Dez'};
+    const nmes = (m) => (MES[String(m).slice(5, 7)] || m) + '/' + String(m).slice(2, 4);
+    const brlS = (v) => (Math.abs(v) >= 1e6 ? 'R$ ' + d3.format(',.1f')(v / 1e6) + ' mi' : 'R$ ' + d3.format(',.0f')(v));
+    // 1. semana recorde e atraso nela vs pior pico anterior
+    const os = otd_semana.map((r) => ({semana: r.semana, ped: (+r.no_prazo || 0) + (+r.atrasados || 0), at: +r.atrasados || 0})).filter((r) => r.ped > 0);
+    const top = os.slice().sort((a, b) => b.ped - a.ped)[0];
+    if (top) {
+      const antes = os.filter((r) => r.semana < top.semana && r.ped >= 1000).sort((a, b) => b.at / b.ped - a.at / a.ped)[0];
+      if (antes && antes.at / antes.ped > top.at / top.ped) out.push({n: p0(top.at / top.ped), t: 'Atraso menor no maior pico', d: `Na semana de ${fdm(top.semana)}, a de maior volume (${mil(top.ped)} pedidos entregues), ${p1(top.at / top.ped)} atrasaram. No pico de ${fdm(antes.semana)} (${mil(antes.ped)} pedidos) foram ${p0(antes.at / antes.ped)}. A operação absorveu ${d3.format('.1f')(top.ped / antes.ped)}× o volume com menos atraso.`});
+    }
+    // 2. despachado em até 24h chega no prazo
+    const d24 = despacho.filter((r) => r.faixa === 'Até 24h');
+    const b24 = d3.sum(d24, (r) => +r.base_otd || 0), a24 = d3.sum(d24, (r) => +r.atrasados || 0);
+    if (b24) out.push({n: p1(1 - a24 / b24), t: 'No prazo quando sai em até 24h', d: `Dos ${mil(b24)} pedidos despachados em até 24h da criação, ${p1(1 - a24 / b24)} foram entregues no prazo. Quando o CD despacha no dia, a transportadora cumpre o prazo.`});
+    // 3. recorde de pedidos e faturamento numa semana
+    const vs = vendas_semana.slice().sort((a, b) => +b.valor - +a.valor)[0];
+    if (vs) out.push({n: brlS(+vs.valor), t: 'Maior semana de vendas', d: `A semana de ${fdm(vs.semana)} somou ${mil(+vs.pedidos)} pedidos (sem cancelados): o maior faturamento semanal desde o go-live, todo processado no CD de Extrema.`});
+    // 4. crescimento mês a mês
+    const pm = d3.rollups(vendas_mes, (g) => d3.sum(g, (r) => +r.pedidos), (r) => r.mes).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    if (pm.length >= 2) { const pico = pm.slice().sort((a, b) => b[1] - a[1])[0]; const ini = pm[0];
+      if (pico[0] !== ini[0]) out.push({n: d3.format('.0f')(pico[1] / ini[1]) + '×', t: 'Escala absorvida', d: `De ${mil(ini[1])} pedidos em ${nmes(ini[0])} para ${mil(pico[1])} em ${nmes(pico[0])}, sem parar a operação.`}); }
+    // 5. cancelamento baixo
+    const tot = d3.sum(vendas_mes, (r) => +r.pedidos), canc = d3.sum(vendas_mes.filter((r) => /cancel/i.test(r.status)), (r) => +r.pedidos);
+    if (tot) out.push({n: p1(canc / tot), t: 'Pouco cancelamento', d: `Só ${mil(canc)} de ${mil(tot)} pedidos foram cancelados desde o go-live.`});
+    // 6. fila de separação zerada
+    const ed = estoque_diario.slice().sort((a, b) => (a.data < b.data ? -1 : 1));
+    if (ed.length) { const pk = ed.slice().sort((a, b) => +b.empenho - +a.empenho)[0], ult = ed[ed.length - 1];
+      if (+pk.empenho > 5 * Math.max(1, +ult.empenho)) out.push({n: mil(+ult.empenho), t: 'Fila de separação em dia', d: `Peças aguardando separação em ${fdm(ult.data)}. No pico (${fdm(pk.data)}) eram ${mil(+pk.empenho)}: a fila da Black Friday foi normalizada.`}); }
+    // 7. Reclame Aqui
+    const rv = (id) => { const r = ra.find((x) => x.id === id); return r ? +r.valor : null; };
+    const nota = rv('nota'), res = rv('resolvidas'), resp = rv('respondidas');
+    const ra1000 = ra_historico.filter((r) => r.classificacao === 'RA1000').length;
+    if (nota != null) out.push({n: d3.format(',.1f')(nota), t: 'Reputação no Reclame Aqui', d: `Nota ${d3.format(',.1f')(nota)} de 10${ra1000 ? `, selo RA1000 em ${ra1000} dos últimos ${ra_historico.length} meses` : ''}${res != null ? `, ${p1(res)} das reclamações resolvidas` : ''}${resp != null ? ` e ${p0(resp)} respondidas` : ''}.`});
+    return out;
+  }
+});
+dash.draw('destaques', (el) => {
+  const d = dash.data('destaques'); if (!selReady(d)) { selFail(el, d); return; }
+  el.replaceChildren(...d.data.map((r) => { const it = document.createElement('div'); it.className = 'it';
+    const n = document.createElement('div'); n.className = 'n'; n.textContent = r.n;
+    const t = document.createElement('div'); t.className = 't'; t.textContent = r.t;
+    const x = document.createElement('div'); x.className = 'd'; x.textContent = r.d; it.append(n, t, x); return it; }));
+});
 
 // ---------- curva ABC ----------
 dash.calc('abc', {
