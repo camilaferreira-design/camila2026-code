@@ -21,5 +21,6 @@
  "ins_volumes": 767,
  "nf_receb": 768,
  "vendas_mes": 769,
- "vendas_semana": 770
+ "vendas_semana": 770,
+ "pecas_semana": 771
 }

@@ -131,7 +131,7 @@
       <h2>Visão geral</h2>
       <div class="sel-card" id="card-destaques" data-embeddable>
         <h3>O que está funcionando bem</h3>
-        <p class="cap">Pontos positivos da operação desde o go-live, calculados com os mesmos dados do painel. Não mudam com o filtro de mês.</p>
+        <p class="cap">Pontos positivos da operação desde o go-live, em pedidos e peças, calculados com os mesmos dados do painel. Peças contam vendas e brindes. Não mudam com o filtro de mês.</p>
         <div class="sel-dest" data-draw="destaques" data-source="destaques"></div>
       </div>
       <div class="sel-card" id="card-vendas-semana" data-embeddable>
@@ -1166,8 +1166,10 @@ dash.draw('tb_cup_cat', (el) => { const d = dash.data('cu_ped_cat'); const ms = 
 dash.calc('destaques', {
   title: 'Destaques positivos',
   description: 'Pontos positivos calculados dos dados: semana de maior volume e seu % de atraso comparado ao pior pico anterior; % no prazo dos pedidos despachados em até 24h; taxa de cancelamento; fila de separação (empenho) atual vs. pico; crescimento de pedidos; reputação no Reclame Aqui.',
-  inputs: ['vendas_semana', 'otd_semana', 'despacho', 'vendas_mes', 'estoque_diario', 'ra', 'ra_historico'],
-  fn: (vendas_semana, otd_semana, despacho, vendas_mes, estoque_diario, ra, ra_historico) => {
+  inputs: ['vendas_semana', 'otd_semana', 'despacho', 'vendas_mes', 'estoque_diario', 'ra', 'ra_historico', 'pecas_semana', 'ins_drop_mes'],
+  fn: (vendas_semana, otd_semana, despacho, vendas_mes, estoque_diario, ra, ra_historico, pecas_semana, ins_drop_mes) => {
+    const pcs = new Map(pecas_semana.map((r) => [r.semana, +r.pecas]));
+    const pcsTxt = (sem) => (pcs.has(sem) ? ' e ' + (pcs.get(sem) >= 1000 ? d3.format(',.1f')(pcs.get(sem) / 1000) + ' mil' : d3.format(',.0f')(pcs.get(sem))) + ' peças' : '');
     const out = [];
     const fdm = (s) => String(s).slice(8, 10) + '/' + String(s).slice(5, 7);
     const mil = (v) => (v >= 1000 ? d3.format(',.1f')(v / 1000) + ' mil' : d3.format(',.0f')(v));
@@ -1180,7 +1182,7 @@ dash.calc('destaques', {
     const top = os.slice().sort((a, b) => b.ped - a.ped)[0];
     if (top) {
       const antes = os.filter((r) => r.semana < top.semana && r.ped >= 1000).sort((a, b) => b.at / b.ped - a.at / a.ped)[0];
-      if (antes && antes.at / antes.ped > top.at / top.ped) out.push({n: p0(top.at / top.ped), t: 'Atraso menor no maior pico', d: `Na semana de ${fdm(top.semana)}, a de maior volume (${mil(top.ped)} pedidos entregues), ${p1(top.at / top.ped)} atrasaram. No pico de ${fdm(antes.semana)} (${mil(antes.ped)} pedidos) foram ${p0(antes.at / antes.ped)}. A operação absorveu ${d3.format('.1f')(top.ped / antes.ped)}× o volume com menos atraso.`});
+      if (antes && antes.at / antes.ped > top.at / top.ped) out.push({n: p0(top.at / top.ped), t: 'Atraso menor no maior pico', d: `Na semana de ${fdm(top.semana)}, a de maior volume (${mil(top.ped)} pedidos entregues${pcsTxt(top.semana)}), ${p1(top.at / top.ped)} atrasaram. No pico de ${fdm(antes.semana)} (${mil(antes.ped)} pedidos${pcsTxt(antes.semana)}) foram ${p0(antes.at / antes.ped)}. A operação absorveu ${d3.format('.1f')(top.ped / antes.ped)}× o volume com menos atraso.`});
     }
     // 2. despachado em até 24h chega no prazo
     const d24 = despacho.filter((r) => r.faixa === 'Até 24h');
@@ -1188,11 +1190,16 @@ dash.calc('destaques', {
     if (b24) out.push({n: p1(1 - a24 / b24), t: 'No prazo quando sai em até 24h', d: `Dos ${mil(b24)} pedidos despachados em até 24h da criação, ${p1(1 - a24 / b24)} foram entregues no prazo. Quando o CD despacha no dia, a transportadora cumpre o prazo.`});
     // 3. recorde de pedidos e faturamento numa semana
     const vs = vendas_semana.slice().sort((a, b) => +b.valor - +a.valor)[0];
-    if (vs) out.push({n: brlS(+vs.valor), t: 'Maior semana de vendas', d: `A semana de ${fdm(vs.semana)} somou ${mil(+vs.pedidos)} pedidos (sem cancelados): o maior faturamento semanal desde o go-live, todo processado no CD de Extrema.`});
+    if (vs) out.push({n: brlS(+vs.valor), t: 'Maior semana de vendas', d: `A semana de ${fdm(vs.semana)} somou ${mil(+vs.pedidos)} pedidos (sem cancelados)${pcsTxt(vs.semana)}: o maior faturamento semanal desde o go-live, todo processado no CD de Extrema.`});
     // 4. crescimento mês a mês
     const pm = d3.rollups(vendas_mes, (g) => d3.sum(g, (r) => +r.pedidos), (r) => r.mes).sort((a, b) => (a[0] < b[0] ? -1 : 1));
     if (pm.length >= 2) { const pico = pm.slice().sort((a, b) => b[1] - a[1])[0]; const ini = pm[0];
-      if (pico[0] !== ini[0]) out.push({n: d3.format('.0f')(pico[1] / ini[1]) + '×', t: 'Escala absorvida', d: `De ${mil(ini[1])} pedidos em ${nmes(ini[0])} para ${mil(pico[1])} em ${nmes(pico[0])}, sem parar a operação.`}); }
+      const pcm = d3.rollup(ins_drop_mes, (g) => d3.sum(g, (r) => r.pecas * r.pedidos), (r) => r.mes);
+      const pt = (m) => (pcm.has(m) ? ` (${mil(pcm.get(m))} peças)` : '');
+      if (pico[0] !== ini[0]) out.push({n: d3.format('.0f')(pico[1] / ini[1]) + '×', t: 'Escala absorvida', d: `De ${mil(ini[1])} pedidos${pt(ini[0])} em ${nmes(ini[0])} para ${mil(pico[1])} pedidos${pt(pico[0])} em ${nmes(pico[0])}, sem parar a operação.`}); }
+    // 4b. total expedido desde o go-live
+    const tp = d3.sum(pecas_semana, (r) => +r.pecas), tpv = d3.sum(pecas_semana, (r) => +r.pedidos);
+    if (tp) out.push({n: mil(tp), t: 'Peças desde o go-live', d: `${mil(tp)} peças em ${mil(tpv)} pedidos, média de ${d3.format(',.1f')(tp / tpv)} peças por pedido (vendas e brindes).`});
     // 5. cancelamento baixo
     const tot = d3.sum(vendas_mes, (r) => +r.pedidos), canc = d3.sum(vendas_mes.filter((r) => /cancel/i.test(r.status)), (r) => +r.pedidos);
     if (tot) out.push({n: p1(canc / tot), t: 'Pouco cancelamento', d: `Só ${mil(canc)} de ${mil(tot)} pedidos foram cancelados desde o go-live.`});
