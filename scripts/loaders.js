@@ -334,3 +334,17 @@ dash.loader('pecas_semana', {
     return {data, columns: ["semana", "pecas", "pecas_venda", "pedidos"], truncated: !!a.truncated};
   }
 });
+dash.loader('despacho_pecas', {
+  description: 'Uma linha por semana e faixa.',
+  fn: ({answer}) => {
+    const txt = typeof answer === 'string' ? answer : null;
+    let a = answer;
+    if (txt) { const i = txt.indexOf('{'), j = txt.lastIndexOf('}'); if (i < 0 || j < i) throw new Error(txt.slice(0, 300)); a = JSON.parse(txt.slice(i, j + 1)); }
+    if (a && a.error) throw new Error(typeof a.error === 'string' ? a.error : (a.error.message || 'Erro no Metabase'));
+    if (!a || !Array.isArray(a.cols) || !Array.isArray(a.rows)) throw new Error('Resposta do Metabase sem linhas');
+    const cols = a.cols.map((c) => c.name);
+    const rows = a.rows.map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i]])));
+    const data = rows.map((r) => ({semana: String(r.order_date).slice(0, 10), faixa: r.faixa, pecas: +r.pecas || 0}));
+    return {data, columns: ["semana", "faixa", "pecas"], truncated: !!a.truncated};
+  }
+});

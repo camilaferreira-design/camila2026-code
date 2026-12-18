@@ -22,5 +22,6 @@
  "nf_receb": 768,
  "vendas_mes": 769,
  "vendas_semana": 770,
- "pecas_semana": 771
+ "pecas_semana": 771,
+ "despacho_pecas": 772
 }

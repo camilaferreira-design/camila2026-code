@@ -2,7 +2,7 @@
 // Os dados vêm de dados.enc.json, descriptografados no navegador com a senha.
 (() => {
   const draws = new Map(), calcs = new Map();
-  let base = {}, gerado = null, params = {mes: '', abc_curva: '', abc_status: '', nf_tipo: ''}, versao = 0, cache = new Map();
+  let base = {}, gerado = null, params = {mes: '', abc_curva: '', abc_status: '', nf_tipo: '', desp_base: 'pedidos'}, versao = 0, cache = new Map();
   const ok = (data) => ({status: 'ok', data});
   const erro = (msg) => ({status: 'error', error: msg, data: []});
   function valor(id, pilha = []) {

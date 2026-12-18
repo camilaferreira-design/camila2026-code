@@ -214,7 +214,8 @@
       <p class="lead">Tempo em horas corridas entre a digitação do pedido e o despacho registrado no WMS. Inclui noites e fins de semana.</p>
       <div class="sel-card" id="card-desp-semana" data-embeddable>
         <h3>Tempo até o despacho, por semana</h3>
-        <p class="cap">Participação de cada faixa no total de pedidos da semana. A faixa cinza marca o período de 16/11 a 02/12, quando o tempo de doca combinado era de 4 dias (96h) por causa da Black Friday; fora dele, a referência é até 48h.</p>
+        <div class="sel-filter" style="border:0;padding:0 0 8px"><label for="desp-base">Ver em</label><select id="desp-base" class="sel-select" data-draw="f_desp_base" data-source="despacho_semana" aria-label="Ver participação em pedidos ou peças"></select></div>
+        <p class="cap">Participação de cada faixa no total de pedidos (ou de peças) da semana. Passe o mouse para ver pedidos e peças de cada faixa; peças contam vendas e brindes. A faixa cinza marca o período de 16/11 a 02/12, quando o tempo de doca combinado era de 4 dias (96h) por causa da Black Friday; fora dele, a referência é até 48h.</p>
         <div class="sel-legend"><span><i class="sel-sw" style="background:#8866FF"></i>Até 48h</span><span><i class="sel-sw" style="background:#B7A3FF"></i>48 a 120h</span><span><i class="sel-sw" style="background:#E11D48"></i>Mais de 120h</span></div>
         <div class="sel-chart" data-draw="ch_desp" data-source="despacho_semana"></div>
       </div>
@@ -653,14 +654,17 @@ dash.calc('status_atual', {
 
 dash.calc('despacho_semana', {
   title: 'Tempo até o despacho por semana',
-  description: 'Pedidos por semana em 3 faixas e média de horas ponderada pelos pedidos.',
-  inputs: ['despacho'],
-  fn: (despacho) => { const m = dash.params().mes || ''; despacho = despacho.filter((r) => !m || String(r.semana).slice(0, 7) === m); return ((despacho) => {
+  description: 'Pedidos e peças por semana em 3 faixas de tempo até o despacho e média de horas ponderada pelos pedidos.',
+  inputs: ['despacho', 'despacho_pecas'],
+  fn: (despacho, despacho_pecas) => { const m = dash.params().mes || ''; despacho = despacho.filter((r) => !m || String(r.semana).slice(0, 7) === m);
+    const pk = new Map(despacho_pecas.map((r) => [r.semana + '|' + r.faixa, +r.pecas]));
+    return ((despacho) => {
     const key = (f) => (f === 'Até 24h' || f === '24–48h') ? 'ate_48h' : (f === '48–72h' || f === '72–120h') ? 'de_48_a_120h' : 'mais_120h';
     const m = new Map();
     despacho.forEach((r) => { const o = m.get(r.semana) || {semana: r.semana, ate_48h: 0, de_48_a_120h: 0, mais_120h: 0, _h: 0, _n: 0}; o[key(r.faixa)] += +r.pedidos; o._h += +r.horas_media * +r.pedidos; o._n += +r.pedidos; m.set(r.semana, o); });
+    const pz = (s, k) => d3.sum(despacho.filter((r) => r.semana === s && key(r.faixa) === k), (r) => pk.get(r.semana + '|' + r.faixa) || 0);
     return Array.from(m.values()).sort((a, b) => (a.semana < b.semana ? -1 : 1))
-      .map(({_h, _n, ...o}) => ({...o, horas_media: _n ? Math.round(_h / _n * 10) / 10 : null}));
+      .map(({_h, _n, ...o}) => ({...o, pecas_ate_48h: pz(o.semana, 'ate_48h'), pecas_de_48_a_120h: pz(o.semana, 'de_48_a_120h'), pecas_mais_120h: pz(o.semana, 'mais_120h'), horas_media: _n ? Math.round(_h / _n * 10) / 10 : null}));
   })(despacho); }
 });
 
@@ -1452,6 +1456,7 @@ dash.draw('ch_ufval', (el) => {
 // ---------- operação ----------
 
 // período com tempo de doca de 4 dias (Black Friday)
+dash.draw('f_desp_base', (sel) => { const cur = dash.params().desp_base || 'pedidos'; sel.replaceChildren(new Option('Pedidos', 'pedidos'), new Option('Peças', 'pecas')); sel.value = cur; sel.onchange = () => dash.setParams({desp_base: sel.value}); });
 window.DOCA4 = {de: '2026-11-16', ate: '2026-12-02'};
 window.docaSemana = (s) => { const fim = new Date(new Date(s + 'T12:00:00Z').getTime() + 6 * 864e5).toISOString().slice(0, 10); return s <= DOCA4.ate && fim >= DOCA4.de; };
 window.docaBand = (svg, semanas, x, y0, y1) => {
@@ -1463,20 +1468,21 @@ window.docaBand = (svg, semanas, x, y0, y1) => {
 dash.draw('ch_desp', (el) => {
   const d = dash.data('despacho_semana'); if (!selReady(d)) { selFail(el, d); return; }
   el.replaceChildren();
+  const base = dash.params().desp_base || 'pedidos', P = base === 'pecas' ? 'pecas_' : '';
   const keys = ['ate_48h', 'de_48_a_120h', 'mais_120h'], nm = {ate_48h: 'Até 48h', de_48_a_120h: '48 a 120h', mais_120h: 'Mais de 120h'}, col = [SC.p, SC.pl, SC.red];
-  const rows = d.data.map((r) => ({...r, t: keys.reduce((s, k) => s + +r[k], 0)}));
+  const rows = d.data.map((r) => ({...r, t: keys.reduce((s, k) => s + (+r[P + k] || 0), 0), tp: keys.reduce((s, k) => s + (+r['pecas_' + k] || 0), 0), to: keys.reduce((s, k) => s + (+r[k] || 0), 0)}));
   const W = el.clientWidth || 340, H = 240, mg = {t: 8, r: 4, b: 26, l: 38};
   mg.t = 24;
   const x = d3.scaleBand(rows.map((r) => r.semana), [mg.l, W - mg.r]).padding(0.2), y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Pedidos despachados em até 48h por semana: ' + rows.map((r) => `${sf.dm(r.semana)} ${sf.pct0(r.t ? r.ate_48h / r.t : 0)}`).join(', ') + '. Período com doca de 4 dias: 16/11 a 02/12.');
+    .attr('aria-label', (base === 'pecas' ? 'Peças' : 'Pedidos') + ' despachados em até 48h por semana: ' + rows.map((r) => `${sf.dm(r.semana)} ${sf.pct0(r.t ? (+r[P + 'ate_48h'] || 0) / r.t : 0)}`).join(', ') + '. Período com doca de 4 dias: 16/11 a 02/12.');
   docaBand(svg, rows.map((r) => r.semana), x, mg.t - 18, H - mg.b);
   svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(sf.pct0).tickSize(-(W - mg.l - mg.r)))
     .call((g) => { g.select('.domain').remove(); g.selectAll('line').attr('stroke', SC.grid); });
   const tip = selTip(el);
-  rows.forEach((r) => { let acc = 0; keys.forEach((k, i) => { const v = r.t ? +r[k] / r.t : 0;
+  rows.forEach((r) => { let acc = 0; keys.forEach((k, i) => { const v = r.t ? (+r[P + k] || 0) / r.t : 0;
     svg.append('rect').attr('x', x(r.semana)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).attr('fill', col[i])
-      .on('pointermove', (ev) => tip.show(ev, `Semana de ${sf.dm(r.semana)}${docaSemana(r.semana) ? ' (doca de 4 dias)' : ''} · ${nm[k]}: ${sf.pct(v)} (${sf.int(r[k])} pedidos)`)).on('pointerleave', () => tip.hide());
+      .on('pointermove', (ev) => tip.show(ev, `Semana de ${sf.dm(r.semana)}${docaSemana(r.semana) ? ' (doca de 4 dias)' : ''} · ${nm[k]}: ${sf.pct(v)} das ${base === 'pecas' ? 'peças' : 'pedidos'} · ${sf.int(r[k])} pedidos (${sf.pct0(r.to ? r[k] / r.to : 0)}) · ${sf.int(r['pecas_' + k] || 0)} peças (${sf.pct0(r.tp ? (r['pecas_' + k] || 0) / r.tp : 0)})`)).on('pointerleave', () => tip.hide());
     acc += v; }); });
   const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - mg.l) / 52)));
   svg.selectAll('text.ax').data(rows).join('text').attr('class', 'ax').attr('text-anchor', 'middle').attr('x', (r) => x(r.semana) + x.bandwidth() / 2).attr('y', H - 8).text((r, i) => (i % every === 0 ? sf.dm(r.semana) : ''));
