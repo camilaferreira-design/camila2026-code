@@ -214,14 +214,14 @@
       <p class="lead">Tempo em horas corridas entre a digitação do pedido e o despacho registrado no WMS. Inclui noites e fins de semana.</p>
       <div class="sel-card" id="card-desp-semana" data-embeddable>
         <h3>Tempo até o despacho, por semana</h3>
-        <p class="cap">Participação de cada faixa no total de pedidos da semana.</p>
+        <p class="cap">Participação de cada faixa no total de pedidos da semana. A faixa cinza marca o período de 16/11 a 02/12, quando o tempo de doca combinado era de 4 dias (96h) por causa da Black Friday; fora dele, a referência é até 48h.</p>
         <div class="sel-legend"><span><i class="sel-sw" style="background:#8866FF"></i>Até 48h</span><span><i class="sel-sw" style="background:#B7A3FF"></i>48 a 120h</span><span><i class="sel-sw" style="background:#E11D48"></i>Mais de 120h</span></div>
         <div class="sel-chart" data-draw="ch_desp" data-source="despacho_semana"></div>
       </div>
       <div class="sel-grid">
         <div class="sel-card cy" id="card-horas" data-embeddable>
           <h3>Horas médias até o despacho, por semana</h3>
-          <p class="cap">Média de horas de todos os pedidos despachados da semana.</p>
+          <p class="cap">Média de horas de todos os pedidos despachados da semana. Vermelho = acima da referência de doca: 96h nas semanas de 16/11 a 02/12 (doca de 4 dias), 48h nas demais.</p>
           <div class="sel-chart" data-draw="ch_horas" data-source="despacho_semana"></div>
         </div>
         <div class="sel-card" id="card-faixas" data-embeddable>
@@ -1450,21 +1450,33 @@ dash.draw('ch_ufval', (el) => {
 });
 
 // ---------- operação ----------
+
+// período com tempo de doca de 4 dias (Black Friday)
+window.DOCA4 = {de: '2026-11-16', ate: '2026-12-02'};
+window.docaSemana = (s) => { const fim = new Date(new Date(s + 'T12:00:00Z').getTime() + 6 * 864e5).toISOString().slice(0, 10); return s <= DOCA4.ate && fim >= DOCA4.de; };
+window.docaBand = (svg, semanas, x, y0, y1) => {
+  const ws = semanas.filter((s) => docaSemana(s)); if (!ws.length) return;
+  const x0 = x(ws[0]) - x.step() * x.padding() / 2, x1 = x(ws[ws.length - 1]) + x.bandwidth() + x.step() * x.padding() / 2;
+  svg.insert('rect', ':first-child').attr('x', x0).attr('y', y0).attr('width', x1 - x0).attr('height', y1 - y0).attr('fill', '#E2E8F0').attr('opacity', 0.7).attr('rx', 4);
+  svg.append('text').attr('class', 'lbl').attr('x', (x0 + x1) / 2).attr('y', y0 + 12).attr('text-anchor', 'middle').text('Doca de 4 dias (16/11–02/12)');
+};
 dash.draw('ch_desp', (el) => {
   const d = dash.data('despacho_semana'); if (!selReady(d)) { selFail(el, d); return; }
   el.replaceChildren();
   const keys = ['ate_48h', 'de_48_a_120h', 'mais_120h'], nm = {ate_48h: 'Até 48h', de_48_a_120h: '48 a 120h', mais_120h: 'Mais de 120h'}, col = [SC.p, SC.pl, SC.red];
   const rows = d.data.map((r) => ({...r, t: keys.reduce((s, k) => s + +r[k], 0)}));
   const W = el.clientWidth || 340, H = 240, mg = {t: 8, r: 4, b: 26, l: 38};
+  mg.t = 24;
   const x = d3.scaleBand(rows.map((r) => r.semana), [mg.l, W - mg.r]).padding(0.2), y = d3.scaleLinear([0, 1], [H - mg.b, mg.t]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
-    .attr('aria-label', 'Pedidos despachados em até 48h por semana: ' + rows.map((r) => `${sf.dm(r.semana)} ${sf.pct0(r.t ? r.ate_48h / r.t : 0)}`).join(', '));
+    .attr('aria-label', 'Pedidos despachados em até 48h por semana: ' + rows.map((r) => `${sf.dm(r.semana)} ${sf.pct0(r.t ? r.ate_48h / r.t : 0)}`).join(', ') + '. Período com doca de 4 dias: 16/11 a 02/12.');
+  docaBand(svg, rows.map((r) => r.semana), x, mg.t - 18, H - mg.b);
   svg.append('g').attr('transform', `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(sf.pct0).tickSize(-(W - mg.l - mg.r)))
     .call((g) => { g.select('.domain').remove(); g.selectAll('line').attr('stroke', SC.grid); });
   const tip = selTip(el);
   rows.forEach((r) => { let acc = 0; keys.forEach((k, i) => { const v = r.t ? +r[k] / r.t : 0;
     svg.append('rect').attr('x', x(r.semana)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).attr('fill', col[i])
-      .on('pointermove', (ev) => tip.show(ev, `Semana de ${sf.dm(r.semana)} · ${nm[k]}: ${sf.pct(v)} (${sf.int(r[k])} pedidos)`)).on('pointerleave', () => tip.hide());
+      .on('pointermove', (ev) => tip.show(ev, `Semana de ${sf.dm(r.semana)}${docaSemana(r.semana) ? ' (doca de 4 dias)' : ''} · ${nm[k]}: ${sf.pct(v)} (${sf.int(r[k])} pedidos)`)).on('pointerleave', () => tip.hide());
     acc += v; }); });
   const every = Math.ceil(rows.length / Math.max(1, Math.floor((W - mg.l) / 52)));
   svg.selectAll('text.ax').data(rows).join('text').attr('class', 'ax').attr('text-anchor', 'middle').attr('x', (r) => x(r.semana) + x.bandwidth() / 2).attr('y', H - 8).text((r, i) => (i % every === 0 ? sf.dm(r.semana) : ''));
@@ -1472,8 +1484,8 @@ dash.draw('ch_desp', (el) => {
 dash.draw('ch_horas', (el) => {
   const d = dash.data('despacho_semana'); if (!selReady(d)) { selFail(el, d); return; }
   selVBars(el, d.data, {x: (r) => r.semana, y: (r) => +r.horas_media || 0, xl: (r) => sf.dm(r.semana), label: (r) => d3.format('.0f')(r.horas_media) + 'h', labelMin: 30,
-    color: (r) => (r.horas_media > 72 ? SC.red : SC.c),
-    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${d3.format(',.1f')(r.horas_media)} horas em média`,
+    color: (r) => (r.horas_media > (docaSemana(r.semana) ? 96 : 48) ? SC.red : SC.c),
+    tip: (r) => `Semana de ${sf.dm(r.semana)}: ${d3.format(',.1f')(r.horas_media)} horas em média · referência ${docaSemana(r.semana) ? '96h (doca de 4 dias)' : '48h'}`,
     aria: 'Horas médias até o despacho por semana: ' + d.data.map((r) => `${sf.dm(r.semana)} ${Math.round(r.horas_media)}h`).join(', ')});
 });
 dash.draw('tb_faixas', (el) => selTable(el, dash.data('faixa_despacho5'), [['faixa'], ['pedidos', (v) => sf.int(v)], ['pct_pedidos', pc], ['pct_atraso', pc, (r) => lateCls(r.pct_atraso)]]));
