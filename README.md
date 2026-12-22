@@ -16,6 +16,7 @@ Em **Settings → Secrets and variables → Actions → New repository secret**,
 | `METABASE_URL` | `https://metabase.selia.com.br` |
 | `METABASE_API_KEY` | Chave de API do Metabase (pedir ao admin do Metabase). **Ou**, no lugar dela, `METABASE_USER` e `METABASE_PASSWORD` |
 | `CLICKUP_TOKEN` | Token pessoal do ClickUp (ClickUp → Settings → Apps → API Token, começa com `pk_`) |
+| `NF_TROCAS` | Opcional. Lista (JSON) das NFs trocadas pelo cliente, que aparecem grifadas em Operação CD. Fica só no arquivo criptografado |
 
 Depois, em **Settings → Pages**: *Deploy from a branch* → `main` → `/ (root)`.
 

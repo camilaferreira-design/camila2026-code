@@ -28,6 +28,7 @@ jobs:
           METABASE_USER: ${{ secrets.METABASE_USER }}
           METABASE_PASSWORD: ${{ secrets.METABASE_PASSWORD }}
           CLICKUP_TOKEN: ${{ secrets.CLICKUP_TOKEN }}
+          NF_TROCAS: ${{ secrets.NF_TROCAS }}
           PAINEL_SENHA: ${{ secrets.PAINEL_SENHA }}
         run: node scripts/atualizar.mjs
       - name: Publicar

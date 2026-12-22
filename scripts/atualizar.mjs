@@ -3,6 +3,7 @@
 //   METABASE_URL       ex.: https://metabase.selia.com.br
 //   METABASE_API_KEY   chave de API do Metabase  (ou METABASE_USER + METABASE_PASSWORD)
 //   CLICKUP_TOKEN      token pessoal do ClickUp (pk_...)
+//   NF_TROCAS          (opcional) JSON com o de-para das NFs trocadas: {aviso, obs, trocas: [[inicial, estorno, pedido, [novas]]]}
 //   PAINEL_SENHA       senha de acesso ao site
 import fs from 'node:fs';
 import path from 'node:path';
@@ -113,6 +114,16 @@ try { saida.datasets.clickup = await clickup(); } catch (e) { saida.erros.clicku
 saida.datasets.ra = csv('ra.csv');
 saida.datasets.ra_historico = csv('ra_historico.csv');
 saida.datasets.ra_principais = csv('ra_principais.csv');
+
+// de-para das NFs trocadas (fica só no arquivo criptografado; o repositório é público)
+try {
+  const t = JSON.parse(env('NF_TROCAS', false) || '{"trocas":[]}');
+  saida.datasets.nf_trocas = t.trocas.flatMap(([inicial, estorno, pedido, novas]) => novas.map((nf, i) => ({
+    nf: String(nf), aviso: t.aviso || '',
+    obs: String(t.obs || '').replace('{inicial}', inicial).replace('{estorno}', estorno).replace('{pedido}', pedido) + (i ? ` ${i + 1}ª nota nova desta troca.` : '')
+  })));
+  log(`  nf_trocas: ${saida.datasets.nf_trocas.length} linhas`);
+} catch (e) { delete saida.datasets.nf_trocas; saida.erros.nf_trocas = 'NF_TROCAS não é um JSON válido'; log('  nf_trocas: ERRO, confira o segredo NF_TROCAS'); }
 
 // mantém o dado anterior de uma fonte que falhou hoje
 const ARQ = path.join(RAIZ, 'dados.enc.json');

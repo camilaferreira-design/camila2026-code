@@ -51,6 +51,11 @@
 .sel tr:hover td{background:var(--sf)}
 .sel td.bad{color:var(--red);font-weight:600}
 .sel td.ok{color:var(--c);font-weight:600}
+.sel tr.nf-troca td,.sel tr.nf-troca:hover td{background:#FEF3C7}
+.sel tr.nf-troca td:first-child{box-shadow:inset 4px 0 0 #F59E0B;font-weight:700}
+.sel td.obs{text-align:left;white-space:normal;min-width:270px;max-width:360px;font-size:13px;line-height:1.4}
+.sel-aviso{background:#FEF3C7;border:1px solid #FCD34D;border-left:4px solid #F59E0B;border-radius:8px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--tx)}
+.sel-aviso:empty{display:none}
 .sel td.txt{text-align:left;white-space:normal;min-width:260px}
 .sel-notes{font-size:13px;color:var(--mu);line-height:1.5}
 .sel-notes ul{margin:8px 0;padding-left:1.2em}
@@ -200,13 +205,14 @@
           <div class="sel-kpi"><div class="l">NFs de entrada pendentes</div><div class="v dash-skeleton" data-draw="nf_k_ent" data-source="nf_resumo" data-field="nfs"></div><div class="d"><span data-draw="nf_k_ent_p" data-source="nf_resumo" data-field="pecas_nf"></span> peças · mais antiga há <span data-draw="nf_k_ent_d" data-source="nf_resumo" data-field="max_dias"></span> dias</div></div>
           <div class="sel-kpi cy"><div class="l">NFs de devolução pendentes</div><div class="v dash-skeleton" data-draw="nf_k_dev" data-source="nf_resumo" data-field="nfs"></div><div class="d"><span data-draw="nf_k_dev_c" data-source="nf_resumo" data-field="em_conferencia"></span> em conferência · mais antiga há <span data-draw="nf_k_dev_d" data-source="nf_resumo" data-field="max_dias"></span> dias</div></div>
         </div>
+        <div class="sel-aviso" data-draw="nf_aviso" data-source="nf_lista"></div>
         <div class="sel-filter" style="border:0;padding:0 0 12px">
           <label for="nf-f-tipo">Tipo</label>
           <select id="nf-f-tipo" class="sel-select" data-draw="f_nf_tipo" data-source="nf_lista" aria-label="Filtrar por tipo de nota"></select>
           <span class="sel-fnote" data-draw="nf_lista_n" data-source="nf_lista"></span>
         </div>
         <div class="sel-tw" style="max-height:440px;overflow-y:auto"><table data-source="nf_lista" data-row-key="nf,tipo">
-          <thead><tr><th data-field="nf">NF</th><th data-field="tipo">Tipo</th><th data-field="situacao">Situação</th><th data-field="emissao">Emissão</th><th data-field="inclusao">Inclusão no WMS</th><th data-field="dias_parado">Dias parado</th><th data-field="skus">SKUs</th><th data-field="pecas_nf">Peças na NF</th><th data-field="pecas_recebidas">Peças recebidas</th></tr></thead>
+          <thead><tr><th data-field="nf">NF</th><th data-field="obs" style="text-align:left">Observação</th><th data-field="tipo">Tipo</th><th data-field="situacao">Situação</th><th data-field="emissao">Emissão</th><th data-field="inclusao">Inclusão no WMS</th><th data-field="dias_parado">Dias parado</th><th data-field="skus">SKUs</th><th data-field="pecas_nf">Peças na NF</th><th data-field="pecas_recebidas">Peças recebidas</th></tr></thead>
           <tbody data-draw="tb_nf"></tbody>
         </table></div>
       </div>
@@ -806,6 +812,8 @@ dash.draw('k_estd', kd('estoque_data', (v) => sf.dm(v)));
 
 
 // ---------- NFs pendentes de recebimento ----------
+// De-para de NFs trocadas: vem criptografado em dados.enc.json (segredo NF_TROCAS). Sem ele, a tabela aparece sem marcação.
+const nfTrocas = () => { const d = dash.data('nf_trocas'); return new Map(selReady(d) ? d.data.map((r) => [String(r.nf), r]) : []); };
 dash.calc('nf_resumo', {
   title: 'Resumo das NFs pendentes',
   description: 'Por tipo de nota: NFs pendentes, peças na NF, quantas estão em conferência e dias da mais antiga desde a inclusão no WMS.',
@@ -817,7 +825,7 @@ dash.calc('nf_lista', {
   title: 'Lista de NFs pendentes',
   description: 'NFs pendentes do tipo escolhido, da mais antiga para a mais nova.',
   inputs: ['nf_receb'],
-  fn: (nf_receb) => { const t = dash.params().nf_tipo || ''; return nf_receb.filter((r) => !t || r.tipo === t).sort((a, b) => (b.dias_parado ?? 0) - (a.dias_parado ?? 0) || (a.tipo < b.tipo ? 1 : -1)); }
+  fn: (nf_receb) => { const t = dash.params().nf_tipo || ''; const tr = nfTrocas(); return nf_receb.filter((r) => !t || r.tipo === t).map((r) => { const x = r.tipo === 'Entrada' ? tr.get(String(r.nf)) : null; return {...r, troca: !!x, obs: x ? x.obs : '', aviso: x ? x.aviso : ''}; }).sort((a, b) => (b.dias_parado ?? 0) - (a.dias_parado ?? 0) || (a.tipo < b.tipo ? 1 : -1)); }
 });
 const nfK = (id, tipo, f) => dash.draw(id, (el) => { const d = dash.data('nf_resumo'); const r = selReady(d) ? d.data.find((x) => x.tipo === tipo) : null; el.textContent = r ? f(r) : '—'; });
 nfK('nf_k_ent', 'Entrada', (r) => sf.int(r.nfs));
@@ -833,8 +841,15 @@ dash.draw('f_nf_tipo', (sel) => {
 });
 dash.draw('nf_lista_n', (el) => { const d = dash.data('nf_lista'); el.textContent = selReady(d) ? sf.int(d.data.length) + ' NFs' : ''; });
 const dBR = (v) => (v ? String(v).slice(8, 10) + '/' + String(v).slice(5, 7) + '/' + String(v).slice(2, 4) : '—');
-dash.draw('tb_nf', (el) => selTable(el, dash.data('nf_lista'), [['nf'], ['tipo'], ['situacao'], ['emissao', dBR], ['inclusao', dBR], ['dias_parado', (v) => (v == null ? '—' : sf.int(v)), (r) => (r.dias_parado > 5 ? 'bad' : '')],
-  ['skus', (v) => sf.int(v)], ['pecas_nf', (v) => sf.int(v)], ['pecas_recebidas', (v) => sf.int(v)]]));
+dash.draw('nf_aviso', (el) => {
+  const d = dash.data('nf_lista'); const g = selReady(d) ? d.data.filter((r) => r.troca) : [];
+  el.replaceChildren(); if (!g.length) return;
+  const b = document.createElement('b'); b.textContent = `${sf.int(g.length)} ${g.length === 1 ? 'NF trocada' : 'NFs trocadas'} · ${sf.int(d3.sum(g, (r) => r.pecas_nf))} peças. `;
+  el.append(b, g[0].aviso);
+});
+dash.draw('tb_nf', (el) => { const d = dash.data('nf_lista'); selTable(el, d, [['nf'], ['obs', (v) => v || '—', 'obs'], ['tipo'], ['situacao'], ['emissao', dBR], ['inclusao', dBR], ['dias_parado', (v) => (v == null ? '—' : sf.int(v)), (r) => (r.dias_parado > 5 ? 'bad' : '')],
+  ['skus', (v) => sf.int(v)], ['pecas_nf', (v) => sf.int(v)], ['pecas_recebidas', (v) => sf.int(v)]]);
+  if (selReady(d)) d.data.forEach((r, i) => { if (r.troca) el.rows[i].classList.add('nf-troca'); }); });
 
 
 // ---------- insumos ----------
