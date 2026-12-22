@@ -120,7 +120,7 @@ try {
   const t = JSON.parse(env('NF_TROCAS', false) || '{"trocas":[]}');
   saida.datasets.nf_trocas = t.trocas.flatMap(([inicial, estorno, pedido, novas]) => novas.map((nf, i) => ({
     nf: String(nf), aviso: t.aviso || '',
-    obs: String(t.obs || '').replace('{inicial}', inicial).replace('{estorno}', estorno).replace('{pedido}', pedido) + (i ? ` ${i + 1}ª nota nova desta troca.` : '')
+    obs: String(t.obs || '').replace('{inicial}', inicial).replace('{estorno}', estorno).replace('{pedido}', pedido) + (i ? ` Complementa a NF ${novas[0]}.` : '')
   })));
   log(`  nf_trocas: ${saida.datasets.nf_trocas.length} linhas`);
 } catch (e) { delete saida.datasets.nf_trocas; saida.erros.nf_trocas = 'NF_TROCAS não é um JSON válido'; log('  nf_trocas: ERRO, confira o segredo NF_TROCAS'); }
